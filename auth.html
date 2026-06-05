@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đăng nhập · System Design Interview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="auth" data-screen-label="01 Auth">
+    <div class="auth__hero">
+      <div class="grid-bg"></div>
+      <div>
+        <div class="kicker" style="margin-bottom: 14px;">SYSDESIGN · PRACTICE PLATFORM</div>
+        <h1>Luyện System Design <br><span class="gradient">như một staff engineer.</span></h1>
+        <p>Mỗi tuần một bài toán mới. Trình bày FRs, NFRs, vẽ kiến trúc, thiết kế API và schema — nhận phản hồi từ AI và
+          cộng đồng.</p>
+      </div>
+      <div class="col" style="gap: 8px; color: var(--fg-muted); font-size: 13px;">
+        <div class="row" style="gap: 10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12l5 5L20 7"></path>
+          </svg> Bài toán phân theo cấp độ Fresher → Senior</div>
+        <div class="row" style="gap: 10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12l5 5L20 7"></path>
+          </svg> Canvas vẽ diagram tích hợp, xuất Mermaid / PNG</div>
+        <div class="row" style="gap: 10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12l5 5L20 7"></path>
+          </svg> Thư viện 200+ giải pháp mẫu từ kỹ sư senior</div>
+      </div>
+    </div>
+    <div class="auth__form">
+      <div class="auth__form-inner">
+        <div class="auth__switch"><button class="active">Đăng nhập</button><button>Tạo tài khoản</button></div>
+        <div class="oauth-row"><button class="oauth-btn"><svg width="16" height="16" viewBox="0 0 24 24">
+              <path d="M21.6 12.2c0-.7 0-1.3-.2-2H12v3.8h5.4c-.2 1.2-.9 2.2-2 2.9v2.4h3.2c1.9-1.7 3-4.3 3-7.1z"
+                fill="#4285F4"></path>
+              <path
+                d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.4c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.2H3v2.6C4.7 19.8 8.1 22 12 22z"
+                fill="#34A853"></path>
+              <path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.3H3a10 10 0 0 0 0 9z" fill="#FBBC04"></path>
+              <path
+                d="M12 5.8c1.5 0 2.8.5 3.8 1.5L18.6 4.5C16.9 3 14.7 2 12 2 8.1 2 4.7 4.2 3 7.3l3.4 2.7C7.2 7.6 9.4 5.8 12 5.8z"
+                fill="#EA4335"></path>
+            </svg> Google</button><button class="oauth-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9 9 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5 4-1.4 6.8-5.2 6.8-9.7C22 6.6 17.5 2 12 2z"
+                fill="currentColor" stroke="none"></path>
+            </svg> GitHub</button></div>
+        <div class="divider-or">HOẶC DÙNG EMAIL</div>
+        <div class="col" style="gap: 14px;">
+          <div><label class="label">Email</label><input class="input" type="email" placeholder="ban@congty.com"
+              value="an.nguyen@gmail.com"></div>
+          <div><label class="label">Mật khẩu</label><input class="input" type="password" placeholder="••••••••"
+              value="password123"></div>
+          <div class="row" style="justify-content: space-between; font-size: 12.5px; color: var(--fg-muted);"><label
+              class="row" style="gap: 6px;"><input type="checkbox" checked> Ghi nhớ tôi</label><a
+              style="color: var(--accent-strong);">Quên mật khẩu?</a></div><a class="btn btn--primary btn--lg"
+            href="dashboard.html" style="justify-content: center;">Đăng nhập <svg width="14" height="14"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg></a>
+          <p class="faint" style="text-align: center; font-size: 12px;">Bằng việc đăng nhập, bạn đồng ý với <a
+              style="color: var(--fg-muted);">Điều khoản</a> &amp; <a style="color: var(--fg-muted);">Chính sách bảo
+              mật</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="static-nav.js"></script>
+</body>
+
+</html>

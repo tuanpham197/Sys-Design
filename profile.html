@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hồ sơ · System Design Interview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <nav class="topnav"><a class="topnav__brand" href="dashboard.html" style="color: inherit; padding: 0px;"><span
+          class="logo"></span><span>SysDesign</span><small>v1.0</small></a>
+      <div class="topnav__links"><a href="dashboard.html" class="topnav__link">Dashboard</a><a href="challenges.html"
+          class="topnav__link">Challenges</a><a href="editor.html" class="topnav__link">Solution</a><a
+          href="library.html" class="topnav__link">Library</a><a href="profile.html"
+          class="topnav__link active">Profile</a></div>
+      <div class="topnav__spacer"></div>
+      <div class="topnav__right">
+        <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.3-4.3"></path>
+          </svg><input placeholder="Tìm challenge, giải pháp, khái niệm..."><kbd>⌘K</kbd></div><button
+          class="btn btn--icon btn--ghost" title="Notifications"><svg width="16" height="16" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2H4.5zM10 20a2 2 0 1 0 4 0"></path>
+          </svg></button><a href="profile.html" class="avatar" title="An Nguyen">AN</a>
+      </div>
+    </nav>
+    <div class="page" data-screen-label="07 Profile">
+      <div class="page__head" style="margin-bottom: 18px;">
+        <div>
+          <div class="kicker">HỒ SƠ CÁ NHÂN</div>
+          <h1 class="page__title">Hồ sơ &amp; thành tích</h1>
+        </div>
+        <div class="row"><button class="btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z">
+              </path>
+            </svg> Cài đặt</button><button class="btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="6" r="3"></circle>
+              <circle cx="18" cy="18" r="3"></circle>
+              <path d="M8.5 10.5l7-3M8.5 13.5l7 3"></path>
+            </svg> Chia sẻ hồ sơ</button></div>
+      </div>
+      <div class="profile-hero">
+        <div class="av">AN</div>
+        <div>
+          <h1>An Nguyễn</h1>
+          <div class="handle">@an.nguyen · Hà Nội · Junior Backend Engineer</div>
+          <div class="row" style="margin-top: 8px;"><span class="level level--junior">Junior</span><span
+              class="badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c1 4 4 5 4 9a4 4 0 1 1-8 0c0-2 1-3 2-4-.5 2 .5 3 2 3 .5-3-1-5 0-8z"></path>
+              </svg> 12 ngày streak</span><span class="badge"><svg width="11" height="11" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l2.7 6 6.3.6-4.8 4.3 1.5 6.4L12 17l-5.7 3.3L7.8 14 3 9.6 9.3 9z"></path>
+              </svg> 4 huy hiệu</span><span class="badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="2.5"></circle>
+                <circle cx="6" cy="18" r="2.5"></circle>
+                <circle cx="18" cy="12" r="2.5"></circle>
+                <path d="M6 8.5v7M8.5 6h2.5a3 3 0 0 1 3 3v3M15.5 13c-1 .5-2 1.5-2 3v1.5"></path>
+              </svg> github.com/annguyen</span></div>
+        </div>
+        <div class="col" style="align-items: flex-end; gap: 4px;">
+          <div class="kicker">ĐIỂM TỔNG</div>
+          <div style="font-size: 36px; font-weight: 600; font-family: var(--font-mono); letter-spacing: -0.02em;">3,842
+            <span style="color: var(--fg-muted); font-size: 14px;">XP</span>
+          </div>
+          <div class="row" style="gap: 6px; color: var(--accent-strong); font-size: 12px;"><svg width="120" height="36"
+              style="display: block;">
+              <defs>
+                <linearGradient id="sparkfill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="oklch(0.7 0.165 250 / 0.4)"></stop>
+                  <stop offset="100%" stop-color="oklch(0.7 0.165 250 / 0)"></stop>
+                </linearGradient>
+              </defs>
+              <path
+                d="M2.0 34.0 L11.7 29.1 L21.3 31.5 L31.0 26.6 L40.7 21.7 L50.3 24.2 L60.0 19.2 L69.7 14.3 L79.3 19.2 L89.0 11.8 L98.7 6.9 L108.3 9.4 L118.0 2.0 L118 34 L2 34 Z"
+                fill="url(#sparkfill)"></path>
+              <path
+                d="M2.0 34.0 L11.7 29.1 L21.3 31.5 L31.0 26.6 L40.7 21.7 L50.3 24.2 L60.0 19.2 L69.7 14.3 L79.3 19.2 L89.0 11.8 L98.7 6.9 L108.3 9.4 L118.0 2.0"
+                fill="none" stroke="oklch(0.78 0.175 250)" stroke-width="1.5"></path>
+            </svg><span class="mono">+184 tuần này</span></div>
+        </div>
+      </div>
+      <div class="dash-grid" style="margin-top: 20px;">
+        <div class="col" style="gap: 20px;">
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Bài đã giải gần đây</h3><a class="muted"
+                style="font-size: 12px; cursor: pointer;">Tất cả →</a>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Bài toán</th>
+                  <th>Cấp độ</th>
+                  <th>Điểm</th>
+                  <th>Ngày</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>URL Shortener</b></td>
+                  <td><span class="level level--junior">Junior</span></td>
+                  <td class="mono"><span style="color: var(--warn);">82</span><span class="faint"> / 100</span></td>
+                  <td class="muted">Hôm nay</td>
+                  <td style="text-align: right;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                      class="faint">
+                      <path d="M9 6l6 6-6 6"></path>
+                    </svg></td>
+                </tr>
+                <tr>
+                  <td><b>Notification System</b></td>
+                  <td><span class="level level--junior">Junior</span></td>
+                  <td class="mono"><span style="color: var(--ok);">91</span><span class="faint"> / 100</span></td>
+                  <td class="muted">2 ngày trước</td>
+                  <td style="text-align: right;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                      class="faint">
+                      <path d="M9 6l6 6-6 6"></path>
+                    </svg></td>
+                </tr>
+                <tr>
+                  <td><b>Rate Limiter</b></td>
+                  <td><span class="level level--middle">Middle</span></td>
+                  <td class="mono"><span style="color: var(--warn);">74</span><span class="faint"> / 100</span></td>
+                  <td class="muted">1 tuần trước</td>
+                  <td style="text-align: right;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                      class="faint">
+                      <path d="M9 6l6 6-6 6"></path>
+                    </svg></td>
+                </tr>
+                <tr>
+                  <td><b>News Feed</b></td>
+                  <td><span class="level level--middle">Middle</span></td>
+                  <td class="mono"><span style="color: var(--bad);">68</span><span class="faint"> / 100</span></td>
+                  <td class="muted">1 tuần trước</td>
+                  <td style="text-align: right;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                      class="faint">
+                      <path d="M9 6l6 6-6 6"></path>
+                    </svg></td>
+                </tr>
+                <tr>
+                  <td><b>Auth Service</b></td>
+                  <td><span class="level level--fresher">Fresher</span></td>
+                  <td class="mono"><span style="color: var(--ok);">96</span><span class="faint"> / 100</span></td>
+                  <td class="muted">2 tuần trước</td>
+                  <td style="text-align: right;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                      class="faint">
+                      <path d="M9 6l6 6-6 6"></path>
+                    </svg></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Hoạt động 6 tháng</h3><span class="kicker">148 LẦN LUYỆN</span>
+            </div>
+            <div class="heatmap"><i></i><i class="l4"></i><i></i><i class="l2"></i><i class="l1"></i><i
+                class="l2"></i><i class="l2"></i><i></i><i class="l3"></i><i class="l2"></i><i></i><i></i><i
+                class="l3"></i><i></i><i></i><i class="l2"></i><i class="l4"></i><i class="l2"></i><i class="l2"></i><i
+                class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i
+                class="l4"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l3"></i><i
+                class="l2"></i><i class="l4"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i></i><i
+                class="l2"></i><i class="l4"></i><i class="l4"></i><i class="l2"></i><i></i><i class="l1"></i><i></i><i
+                class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i
+                class="l2"></i><i></i><i></i><i class="l1"></i><i></i><i></i><i class="l2"></i><i
+                class="l2"></i><i></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i
+                class="l3"></i><i></i><i></i><i class="l3"></i><i></i><i></i><i></i><i class="l2"></i><i
+                class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i
+                class="l3"></i><i class="l4"></i><i class="l3"></i><i class="l2"></i><i></i><i
+                class="l3"></i><i></i><i></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l3"></i><i
+                class="l4"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i></i><i
+                class="l3"></i><i></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i
+                class="l4"></i><i class="l4"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i></i><i
+                class="l4"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l1"></i><i
+                class="l2"></i><i class="l3"></i><i class="l4"></i><i></i><i class="l2"></i><i class="l4"></i><i
+                class="l4"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i></i><i class="l2"></i><i
+                class="l4"></i><i class="l1"></i><i class="l3"></i><i class="l4"></i><i></i><i></i><i class="l3"></i><i
+                class="l1"></i><i class="l3"></i><i></i><i class="l3"></i><i class="l2"></i><i></i><i></i><i
+                class="l4"></i><i class="l2"></i><i class="l3"></i><i></i><i class="l3"></i><i class="l3"></i><i></i><i
+                class="l2"></i><i></i><i></i><i></i><i class="l4"></i><i class="l1"></i><i></i><i></i><i
+                class="l1"></i><i class="l2"></i><i class="l4"></i><i></i><i></i><i class="l3"></i><i class="l2"></i><i
+                class="l4"></i><i></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i></i><i class="l2"></i><i
+                class="l4"></i><i class="l2"></i><i></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i
+                class="l2"></i><i class="l3"></i><i></i><i class="l1"></i><i></i><i></i><i class="l2"></i><i
+                class="l1"></i><i class="l3"></i><i class="l2"></i><i></i><i class="l1"></i><i class="l4"></i><i
+                class="l2"></i></div>
+          </div>
+        </div>
+        <div class="col" style="gap: 20px;">
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Huy hiệu</h3>
+            </div>
+            <div class="row" style="flex-wrap: wrap; gap: 12px;">
+              <div style="text-align: center; flex: 1 1 30%;">
+                <div
+                  style="width: 48px; height: 48px; border-radius: 12px; margin: 0px auto; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); color: var(--ok);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12l5 5L20 7"></path>
+                  </svg>
+                </div>
+                <div style="font-size: 11.5px; margin-top: 6px; color: var(--fg-muted);">First Solve</div>
+              </div>
+              <div style="text-align: center; flex: 1 1 30%;">
+                <div
+                  style="width: 48px; height: 48px; border-radius: 12px; margin: 0px auto; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); color: var(--warn);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3c1 4 4 5 4 9a4 4 0 1 1-8 0c0-2 1-3 2-4-.5 2 .5 3 2 3 .5-3-1-5 0-8z"></path>
+                  </svg>
+                </div>
+                <div style="font-size: 11.5px; margin-top: 6px; color: var(--fg-muted);">10-day streak</div>
+              </div>
+              <div style="text-align: center; flex: 1 1 30%;">
+                <div
+                  style="width: 48px; height: 48px; border-radius: 12px; margin: 0px auto; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); color: var(--accent-strong);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 3L4 14h7l-1 7 9-11h-7z"></path>
+                  </svg>
+                </div>
+                <div style="font-size: 11.5px; margin-top: 6px; color: var(--fg-muted);">Cache master</div>
+              </div>
+              <div style="text-align: center; flex: 1 1 30%;">
+                <div
+                  style="width: 48px; height: 48px; border-radius: 12px; margin: 0px auto; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); color: var(--plum);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 17l-6-6 6-6M15 7l6 6-6 6M14 4l-4 16"></path>
+                  </svg>
+                </div>
+                <div style="font-size: 11.5px; margin-top: 6px; color: var(--fg-muted);">API Pro</div>
+              </div>
+              <div style="text-align: center; flex: 1 1 30%; opacity: 0.4;">
+                <div
+                  style="width: 48px; height: 48px; border-radius: 12px; margin: 0px auto; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); color: var(--fg-faint);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path>
+                  </svg>
+                </div>
+                <div style="font-size: 11.5px; margin-top: 6px; color: var(--fg-muted);">?</div>
+              </div>
+              <div style="text-align: center; flex: 1 1 30%; opacity: 0.4;">
+                <div
+                  style="width: 48px; height: 48px; border-radius: 12px; margin: 0px auto; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); color: var(--fg-faint);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="2.5"></circle>
+                    <circle cx="6" cy="18" r="2.5"></circle>
+                    <circle cx="18" cy="12" r="2.5"></circle>
+                    <path d="M6 8.5v7M8.5 6h2.5a3 3 0 0 1 3 3v3M15.5 13c-1 .5-2 1.5-2 3v1.5"></path>
+                  </svg>
+                </div>
+                <div style="font-size: 11.5px; margin-top: 6px; color: var(--fg-muted);">?</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Mục tiêu mùa này</h3><span class="kicker">3/4 ĐÃ XONG</span>
+            </div>
+            <div class="col" style="gap: 12px;">
+              <div>
+                <div class="row" style="justify-content: space-between; font-size: 13px; margin-bottom: 4px;"><span>Hoàn
+                    thành 10 bài Junior</span><span class="mono muted">10/10</span></div>
+                <div class="meter meter--green"><i style="width: 100%;"></i></div>
+              </div>
+              <div>
+                <div class="row" style="justify-content: space-between; font-size: 13px; margin-bottom: 4px;"><span>Đạt
+                    streak 14 ngày</span><span class="mono muted">12/14</span></div>
+                <div class="meter"><i style="width: 85.7%;"></i></div>
+              </div>
+              <div>
+                <div class="row" style="justify-content: space-between; font-size: 13px; margin-bottom: 4px;"><span>Vẽ
+                    HLD cho 5 bài Middle</span><span class="mono muted">3/5</span></div>
+                <div class="meter"><i style="width: 60%;"></i></div>
+              </div>
+              <div>
+                <div class="row" style="justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+                  <span>Review 3 giải pháp cộng đồng</span><span class="mono muted">4/3</span>
+                </div>
+                <div class="meter meter--green"><i style="width: 100%;"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="static-nav.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Challenges · System Design Interview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <nav class="topnav"><a class="topnav__brand" href="dashboard.html" style="color: inherit; padding: 0px;"><span
+          class="logo"></span><span>SysDesign</span><small>v1.0</small></a>
+      <div class="topnav__links"><a href="dashboard.html" class="topnav__link">Dashboard</a><a href="challenges.html"
+          class="topnav__link active">Challenges</a><a href="editor.html" class="topnav__link">Solution</a><a
+          href="library.html" class="topnav__link">Library</a><a href="profile.html" class="topnav__link">Profile</a>
+      </div>
+      <div class="topnav__spacer"></div>
+      <div class="topnav__right">
+        <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.3-4.3"></path>
+          </svg><input placeholder="Tìm challenge, giải pháp, khái niệm..."><kbd>⌘K</kbd></div><button
+          class="btn btn--icon btn--ghost" title="Notifications"><svg width="16" height="16" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2H4.5zM10 20a2 2 0 1 0 4 0"></path>
+          </svg></button><a href="profile.html" class="avatar" title="An Nguyen">AN</a>
+      </div>
+    </nav>
+    <div class="page" data-screen-label="03 Challenges">
+      <div class="page__head">
+        <div>
+          <div class="kicker">CATALOG · 124 BÀI</div>
+          <h1 class="page__title">Bài toán System Design</h1>
+          <p class="page__sub">Luyện theo cấp độ. Mỗi bài gồm đề bài, mục tiêu rõ ràng và checklist 12 phần.</p>
+        </div>
+        <div class="row"><button class="btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5zM19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z">
+              </path>
+            </svg> Đề xuất theo AI</button><button class="btn btn--primary"><svg width="14" height="14"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg> Gợi ý bài mới</button></div>
+      </div>
+      <div class="toolbar">
+        <div class="chip-group"><button
+            class="active">All</button><button>Fresher</button><button>Junior</button><button>Middle</button><button>Senior</button>
+        </div>
+        <div class="chip-group"><button
+            class="active">All</button><button>New</button><button>Doing</button><button>Done</button></div>
+        <div class="spacer"></div>
+        <div class="search" style="min-width: 260px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.3-4.3"></path>
+          </svg><input placeholder="Tìm theo tên, tag..."></div><button class="btn btn--sm"><svg width="13" height="13"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 4h18l-7 9v6l-4 2v-8z"></path>
+          </svg> Tag</button><button class="btn btn--sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z">
+            </path>
+          </svg></button>
+      </div>
+      <div class="challenge-grid"><a class="ch-card" href="challenge.html">
+          <div class="ch-card__head">
+            <div class="row" style="gap: 12px; align-items: flex-start;">
+              <div class="glyph">/u</div>
+              <div>
+                <h3>Rút Gọn URL</h3>
+                <div class="row" style="gap: 6px; margin-top: 4px;"><span class="level level--junior">Junior</span><span
+                    class="badge badge--amber badge--dot">đang làm</span></div>
+              </div>
+            </div><button class="btn btn--icon btn--ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a5 5 0 0 0-5 5v4l-3 3h16l-3-3V8a5 5 0 0 0-5-5zM12 17v5"></path>
+              </svg></button>
+          </div>
+          <div class="ch-card__desc">Service biến URL dài thành mã ngắn 7 ký tự, hỗ trợ 100M req/ngày.</div>
+          <div class="tags"><span class="badge">Cache</span><span class="badge">ID Gen</span><span
+              class="badge">Sharding</span></div>
+          <div class="ch-card__foot"><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg> 60 phút</span><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path>
+              </svg> 1,284 người làm</span></div>
+        </a><a class="ch-card" href="challenge.html">
+          <div class="ch-card__head">
+            <div class="row" style="gap: 12px; align-items: flex-start;">
+              <div class="glyph">/f</div>
+              <div>
+                <h3>News Feed</h3>
+                <div class="row" style="gap: 6px; margin-top: 4px;"><span class="level level--middle">Middle</span><span
+                    class="badge badge--blue badge--dot">mới</span></div>
+              </div>
+            </div><button class="btn btn--icon btn--ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a5 5 0 0 0-5 5v4l-3 3h16l-3-3V8a5 5 0 0 0-5-5zM12 17v5"></path>
+              </svg></button>
+          </div>
+          <div class="ch-card__desc">Feed cá nhân hoá realtime cho 100M người dùng — fan-out, ranking.</div>
+          <div class="tags"><span class="badge">Pub/Sub</span><span class="badge">Ranking</span><span
+              class="badge">Cache</span></div>
+          <div class="ch-card__foot"><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg> 90 phút</span><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path>
+              </svg> 942 người làm</span></div>
+        </a><a class="ch-card" href="challenge.html">
+          <div class="ch-card__head">
+            <div class="row" style="gap: 12px; align-items: flex-start;">
+              <div class="glyph">/r</div>
+              <div>
+                <h3>Rate Limiter phân tán</h3>
+                <div class="row" style="gap: 6px; margin-top: 4px;"><span class="level level--middle">Middle</span><span
+                    class="badge badge--blue badge--dot">mới</span></div>
+              </div>
+            </div><button class="btn btn--icon btn--ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a5 5 0 0 0-5 5v4l-3 3h16l-3-3V8a5 5 0 0 0-5-5zM12 17v5"></path>
+              </svg></button>
+          </div>
+          <div class="ch-card__desc">Giới hạn request API trên cụm gateway với độ chính xác cao.</div>
+          <div class="tags"><span class="badge">Redis</span><span class="badge">Token Bucket</span></div>
+          <div class="ch-card__foot"><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg> 75 phút</span><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path>
+              </svg> 610 người làm</span></div>
+        </a><a class="ch-card" href="challenge.html">
+          <div class="ch-card__head">
+            <div class="row" style="gap: 12px; align-items: flex-start;">
+              <div class="glyph">/n</div>
+              <div>
+                <h3>Hệ thống Thông Báo</h3>
+                <div class="row" style="gap: 6px; margin-top: 4px;"><span class="level level--junior">Junior</span><span
+                    class="badge badge--green badge--dot">đã giải</span></div>
+              </div>
+            </div><button class="btn btn--icon btn--ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a5 5 0 0 0-5 5v4l-3 3h16l-3-3V8a5 5 0 0 0-5-5zM12 17v5"></path>
+              </svg></button>
+          </div>
+          <div class="ch-card__desc">Push, email, SMS — đa kênh, có retry, có dedup, ưu tiên theo độ khẩn.</div>
+          <div class="tags"><span class="badge">Queue</span><span class="badge">Retry</span></div>
+          <div class="ch-card__foot"><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg> 60 phút</span><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path>
+              </svg> 1,730 người làm</span></div>
+        </a><a class="ch-card" href="challenge.html">
+          <div class="ch-card__head">
+            <div class="row" style="gap: 12px; align-items: flex-start;">
+              <div class="glyph">/s</div>
+              <div>
+                <h3>Tìm Kiếm Toàn Văn</h3>
+                <div class="row" style="gap: 6px; margin-top: 4px;"><span class="level level--senior">Senior</span><span
+                    class="badge badge--blue badge--dot">mới</span></div>
+              </div>
+            </div><button class="btn btn--icon btn--ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a5 5 0 0 0-5 5v4l-3 3h16l-3-3V8a5 5 0 0 0-5-5zM12 17v5"></path>
+              </svg></button>
+          </div>
+          <div class="ch-card__desc">Search engine cho tài liệu kỹ thuật, gợi ý từ khoá, sửa lỗi chính tả.</div>
+          <div class="tags"><span class="badge">Inverted Index</span><span class="badge">Ranking</span></div>
+          <div class="ch-card__foot"><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg> 120 phút</span><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path>
+              </svg> 384 người làm</span></div>
+        </a><a class="ch-card" href="challenge.html">
+          <div class="ch-card__head">
+            <div class="row" style="gap: 12px; align-items: flex-start;">
+              <div class="glyph">/a</div>
+              <div>
+                <h3>Đăng Ký / Đăng Nhập</h3>
+                <div class="row" style="gap: 6px; margin-top: 4px;"><span
+                    class="level level--fresher">Fresher</span><span class="badge badge--green badge--dot">đã
+                    giải</span></div>
+              </div>
+            </div><button class="btn btn--icon btn--ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a5 5 0 0 0-5 5v4l-3 3h16l-3-3V8a5 5 0 0 0-5-5zM12 17v5"></path>
+              </svg></button>
+          </div>
+          <div class="ch-card__desc">OAuth, refresh token, password reset — bài cơ bản cho fresher.</div>
+          <div class="tags"><span class="badge">Auth</span><span class="badge">Security</span></div>
+          <div class="ch-card__foot"><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg> 45 phút</span><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path>
+              </svg> 3,120 người làm</span></div>
+        </a><a class="ch-card" href="challenge.html">
+          <div class="ch-card__head">
+            <div class="row" style="gap: 12px; align-items: flex-start;">
+              <div class="glyph">/c</div>
+              <div>
+                <h3>Web Crawler</h3>
+                <div class="row" style="gap: 6px; margin-top: 4px;"><span class="level level--senior">Senior</span><span
+                    class="badge badge--blue badge--dot">mới</span></div>
+              </div>
+            </div><button class="btn btn--icon btn--ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a5 5 0 0 0-5 5v4l-3 3h16l-3-3V8a5 5 0 0 0-5-5zM12 17v5"></path>
+              </svg></button>
+          </div>
+          <div class="ch-card__desc">Crawler phân tán, lịch sự với robots.txt, tránh trùng lặp ở mức exabytes.</div>
+          <div class="tags"><span class="badge">BFS</span><span class="badge">Bloom Filter</span></div>
+          <div class="ch-card__foot"><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg> 150 phút</span><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path>
+              </svg> 218 người làm</span></div>
+        </a><a class="ch-card" href="challenge.html">
+          <div class="ch-card__head">
+            <div class="row" style="gap: 12px; align-items: flex-start;">
+              <div class="glyph">/c</div>
+              <div>
+                <h3>Chat 1-1 &amp; Group</h3>
+                <div class="row" style="gap: 6px; margin-top: 4px;"><span class="level level--middle">Middle</span><span
+                    class="badge badge--amber badge--dot">đang làm</span></div>
+              </div>
+            </div><button class="btn btn--icon btn--ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a5 5 0 0 0-5 5v4l-3 3h16l-3-3V8a5 5 0 0 0-5-5zM12 17v5"></path>
+              </svg></button>
+          </div>
+          <div class="ch-card__desc">Tin nhắn realtime, presence, read receipts, lịch sử có thể tìm kiếm.</div>
+          <div class="tags"><span class="badge">WebSocket</span><span class="badge">Sharded DB</span></div>
+          <div class="ch-card__foot"><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg> 90 phút</span><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path>
+              </svg> 805 người làm</span></div>
+        </a></div>
+    </div>
+  </div>
+  <script src="static-nav.js"></script>
+</body>
+
+</html>

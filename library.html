@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thư viện giải pháp · System Design Interview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <nav class="topnav"><a class="topnav__brand" href="dashboard.html" style="color: inherit; padding: 0px;"><span
+          class="logo"></span><span>SysDesign</span><small>v1.0</small></a>
+      <div class="topnav__links"><a href="dashboard.html" class="topnav__link">Dashboard</a><a href="challenges.html"
+          class="topnav__link">Challenges</a><a href="editor.html" class="topnav__link">Solution</a><a
+          href="library.html" class="topnav__link active">Library</a><a href="profile.html"
+          class="topnav__link">Profile</a></div>
+      <div class="topnav__spacer"></div>
+      <div class="topnav__right">
+        <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.3-4.3"></path>
+          </svg><input placeholder="Tìm challenge, giải pháp, khái niệm..."><kbd>⌘K</kbd></div><button
+          class="btn btn--icon btn--ghost" title="Notifications"><svg width="16" height="16" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2H4.5zM10 20a2 2 0 1 0 4 0"></path>
+          </svg></button><a href="profile.html" class="avatar" title="An Nguyen">AN</a>
+      </div>
+    </nav>
+    <div class="page" data-screen-label="06 Solutions Library">
+      <div class="page__head">
+        <div>
+          <div class="kicker">SAMPLE SOLUTIONS · 247 BÀI</div>
+          <h1 class="page__title">Thư viện giải pháp mẫu</h1>
+          <p class="page__sub">Tham khảo những bài giải được đánh giá cao từ kỹ sư senior &amp; cộng đồng. Lọc theo độ
+            khó, công nghệ hoặc loại bài.</p>
+        </div>
+        <div class="row"><button class="btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 4h18l-7 9v6l-4 2v-8z"></path>
+            </svg> Bộ lọc nâng cao</button><button class="btn btn--primary"><svg width="14" height="14"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg> Gửi giải pháp của bạn</button></div>
+      </div>
+      <div class="lib-layout">
+        <aside>
+          <div class="facet">
+            <div class="search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.3-4.3"></path>
+              </svg><input placeholder="Tìm theo tên..."></div>
+            <h5>Cấp độ</h5><label><input type="checkbox"> Fresher</label><label><input type="checkbox" checked>
+              Junior</label><label><input type="checkbox" checked> Middle</label><label><input type="checkbox">
+              Senior</label>
+            <h5>Loại bài</h5><label><input type="checkbox"> Social / Feed</label><label><input type="checkbox">
+              Messaging</label><label><input type="checkbox"> Storage</label><label><input type="checkbox">
+              Search</label><label><input type="checkbox"> Payment</label><label><input type="checkbox">
+              Streaming</label><label><input type="checkbox"> Auth &amp; Identity</label>
+            <h5>Công nghệ</h5><label><input type="checkbox"> Redis</label><label><input type="checkbox">
+              Kafka</label><label><input type="checkbox"> Postgres</label><label><input type="checkbox">
+              Cassandra</label><label><input type="checkbox"> WebSocket</label><label><input type="checkbox"> S3</label>
+            <h5>Sắp xếp theo</h5><select class="select">
+              <option value="rating" selected>Đánh giá cao nhất</option>
+              <option value="views">Nhiều lượt xem</option>
+              <option value="new">Mới nhất</option>
+            </select>
+          </div>
+        </aside>
+        <div class="lib-grid"><a class="lib-card" href="solution.html">
+            <div class="lib-card__cover">
+              <div class="mini-arch"><svg viewBox="0 0 280 130">
+                  <defs>
+                    <marker id="a1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                      <path d="M0,0 L6,3 L0,6 z" fill="oklch(0.70 0.165 250)"></path>
+                    </marker>
+                  </defs>
+                  <rect x="8" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="238" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <line x1="52" y1="55" x2="83" y2="42" stroke="oklch(0.70 0.165 250)" marker-end="url(#a1)"></line>
+                  <line x1="52" y1="65" x2="83" y2="78" stroke="oklch(0.70 0.165 250)" marker-end="url(#a1)"></line>
+                  <line x1="127" y1="40" x2="178" y2="40" stroke="oklch(0.70 0.165 250)" marker-end="url(#a1)"></line>
+                  <line x1="127" y1="80" x2="178" y2="80" stroke="oklch(0.70 0.165 250)" marker-end="url(#a1)"></line>
+                  <line x1="222" y1="42" x2="238" y2="55" stroke="oklch(0.70 0.165 250)" marker-end="url(#a1)"></line>
+                  <line x1="222" y1="78" x2="238" y2="65" stroke="oklch(0.70 0.165 250)" marker-end="url(#a1)"></line>
+                </svg></div>
+            </div>
+            <div class="lib-card__body">
+              <div class="row" style="gap: 6px; margin-bottom: 6px;"><span
+                  class="level level--senior">Senior</span><span class="badge">Feed</span><span
+                  class="badge">Fanout</span></div>
+              <h4>Designing Twitter</h4>
+              <p>Bài giải mẫu chi tiết với 12 phần, kèm capacity estimation và phân tích trade-offs.</p>
+            </div>
+            <div class="lib-card__foot"><span>by <b style="color: var(--fg);">Linh Trần</b></span><span><span
+                  class="rating">★ 4.9</span> · 12.4k views</span></div>
+          </a><a class="lib-card" href="solution.html">
+            <div class="lib-card__cover">
+              <div class="mini-arch"><svg viewBox="0 0 280 130">
+                  <defs>
+                    <marker id="a2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                      <path d="M0,0 L6,3 L0,6 z" fill="oklch(0.70 0.165 250)"></path>
+                    </marker>
+                  </defs>
+                  <rect x="8" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="238" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <line x1="52" y1="55" x2="83" y2="42" stroke="oklch(0.70 0.165 250)" marker-end="url(#a2)"></line>
+                  <line x1="52" y1="65" x2="83" y2="78" stroke="oklch(0.70 0.165 250)" marker-end="url(#a2)"></line>
+                  <line x1="127" y1="40" x2="178" y2="40" stroke="oklch(0.70 0.165 250)" marker-end="url(#a2)"></line>
+                  <line x1="127" y1="80" x2="178" y2="80" stroke="oklch(0.70 0.165 250)" marker-end="url(#a2)"></line>
+                  <line x1="222" y1="42" x2="238" y2="55" stroke="oklch(0.70 0.165 250)" marker-end="url(#a2)"></line>
+                  <line x1="222" y1="78" x2="238" y2="65" stroke="oklch(0.70 0.165 250)" marker-end="url(#a2)"></line>
+                </svg></div>
+            </div>
+            <div class="lib-card__body">
+              <div class="row" style="gap: 6px; margin-bottom: 6px;"><span
+                  class="level level--junior">Junior</span><span class="badge">Cache</span><span class="badge">ID
+                  Gen</span></div>
+              <h4>URL Shortener — bit.ly</h4>
+              <p>Bài giải mẫu chi tiết với 12 phần, kèm capacity estimation và phân tích trade-offs.</p>
+            </div>
+            <div class="lib-card__foot"><span>by <b style="color: var(--fg);">Đức Phạm</b></span><span><span
+                  class="rating">★ 4.8</span> · 8.2k views</span></div>
+          </a><a class="lib-card" href="solution.html">
+            <div class="lib-card__cover">
+              <div class="mini-arch"><svg viewBox="0 0 280 130">
+                  <defs>
+                    <marker id="a3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                      <path d="M0,0 L6,3 L0,6 z" fill="oklch(0.70 0.165 250)"></path>
+                    </marker>
+                  </defs>
+                  <rect x="8" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="238" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <line x1="52" y1="55" x2="83" y2="42" stroke="oklch(0.70 0.165 250)" marker-end="url(#a3)"></line>
+                  <line x1="52" y1="65" x2="83" y2="78" stroke="oklch(0.70 0.165 250)" marker-end="url(#a3)"></line>
+                  <line x1="127" y1="40" x2="178" y2="40" stroke="oklch(0.70 0.165 250)" marker-end="url(#a3)"></line>
+                  <line x1="127" y1="80" x2="178" y2="80" stroke="oklch(0.70 0.165 250)" marker-end="url(#a3)"></line>
+                  <line x1="222" y1="42" x2="238" y2="55" stroke="oklch(0.70 0.165 250)" marker-end="url(#a3)"></line>
+                  <line x1="222" y1="78" x2="238" y2="65" stroke="oklch(0.70 0.165 250)" marker-end="url(#a3)"></line>
+                </svg></div>
+            </div>
+            <div class="lib-card__body">
+              <div class="row" style="gap: 6px; margin-bottom: 6px;"><span
+                  class="level level--senior">Senior</span><span class="badge">WebSocket</span></div>
+              <h4>WhatsApp Chat</h4>
+              <p>Bài giải mẫu chi tiết với 12 phần, kèm capacity estimation và phân tích trade-offs.</p>
+            </div>
+            <div class="lib-card__foot"><span>by <b style="color: var(--fg);">Mai Nguyễn</b></span><span><span
+                  class="rating">★ 4.7</span> · 10.1k views</span></div>
+          </a><a class="lib-card" href="solution.html">
+            <div class="lib-card__cover">
+              <div class="mini-arch"><svg viewBox="0 0 280 130">
+                  <defs>
+                    <marker id="a4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                      <path d="M0,0 L6,3 L0,6 z" fill="oklch(0.70 0.165 250)"></path>
+                    </marker>
+                  </defs>
+                  <rect x="8" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="238" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <line x1="52" y1="55" x2="83" y2="42" stroke="oklch(0.70 0.165 250)" marker-end="url(#a4)"></line>
+                  <line x1="52" y1="65" x2="83" y2="78" stroke="oklch(0.70 0.165 250)" marker-end="url(#a4)"></line>
+                  <line x1="127" y1="40" x2="178" y2="40" stroke="oklch(0.70 0.165 250)" marker-end="url(#a4)"></line>
+                  <line x1="127" y1="80" x2="178" y2="80" stroke="oklch(0.70 0.165 250)" marker-end="url(#a4)"></line>
+                  <line x1="222" y1="42" x2="238" y2="55" stroke="oklch(0.70 0.165 250)" marker-end="url(#a4)"></line>
+                  <line x1="222" y1="78" x2="238" y2="65" stroke="oklch(0.70 0.165 250)" marker-end="url(#a4)"></line>
+                </svg></div>
+            </div>
+            <div class="lib-card__body">
+              <div class="row" style="gap: 6px; margin-bottom: 6px;"><span
+                  class="level level--middle">Middle</span><span class="badge">Redis</span></div>
+              <h4>Distributed Rate Limiter</h4>
+              <p>Bài giải mẫu chi tiết với 12 phần, kèm capacity estimation và phân tích trade-offs.</p>
+            </div>
+            <div class="lib-card__foot"><span>by <b style="color: var(--fg);">Long Vũ</b></span><span><span
+                  class="rating">★ 4.6</span> · 5.5k views</span></div>
+          </a><a class="lib-card" href="solution.html">
+            <div class="lib-card__cover">
+              <div class="mini-arch"><svg viewBox="0 0 280 130">
+                  <defs>
+                    <marker id="a5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                      <path d="M0,0 L6,3 L0,6 z" fill="oklch(0.70 0.165 250)"></path>
+                    </marker>
+                  </defs>
+                  <rect x="8" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="238" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <line x1="52" y1="55" x2="83" y2="42" stroke="oklch(0.70 0.165 250)" marker-end="url(#a5)"></line>
+                  <line x1="52" y1="65" x2="83" y2="78" stroke="oklch(0.70 0.165 250)" marker-end="url(#a5)"></line>
+                  <line x1="127" y1="40" x2="178" y2="40" stroke="oklch(0.70 0.165 250)" marker-end="url(#a5)"></line>
+                  <line x1="127" y1="80" x2="178" y2="80" stroke="oklch(0.70 0.165 250)" marker-end="url(#a5)"></line>
+                  <line x1="222" y1="42" x2="238" y2="55" stroke="oklch(0.70 0.165 250)" marker-end="url(#a5)"></line>
+                  <line x1="222" y1="78" x2="238" y2="65" stroke="oklch(0.70 0.165 250)" marker-end="url(#a5)"></line>
+                </svg></div>
+            </div>
+            <div class="lib-card__body">
+              <div class="row" style="gap: 6px; margin-bottom: 6px;"><span
+                  class="level level--middle">Middle</span><span class="badge">Count-Min</span></div>
+              <h4>Top-K Trending Hashtags</h4>
+              <p>Bài giải mẫu chi tiết với 12 phần, kèm capacity estimation và phân tích trade-offs.</p>
+            </div>
+            <div class="lib-card__foot"><span>by <b style="color: var(--fg);">Khoa Lê</b></span><span><span
+                  class="rating">★ 4.5</span> · 3.9k views</span></div>
+          </a><a class="lib-card" href="solution.html">
+            <div class="lib-card__cover">
+              <div class="mini-arch"><svg viewBox="0 0 280 130">
+                  <defs>
+                    <marker id="a6" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                      <path d="M0,0 L6,3 L0,6 z" fill="oklch(0.70 0.165 250)"></path>
+                    </marker>
+                  </defs>
+                  <rect x="8" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="238" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <line x1="52" y1="55" x2="83" y2="42" stroke="oklch(0.70 0.165 250)" marker-end="url(#a6)"></line>
+                  <line x1="52" y1="65" x2="83" y2="78" stroke="oklch(0.70 0.165 250)" marker-end="url(#a6)"></line>
+                  <line x1="127" y1="40" x2="178" y2="40" stroke="oklch(0.70 0.165 250)" marker-end="url(#a6)"></line>
+                  <line x1="127" y1="80" x2="178" y2="80" stroke="oklch(0.70 0.165 250)" marker-end="url(#a6)"></line>
+                  <line x1="222" y1="42" x2="238" y2="55" stroke="oklch(0.70 0.165 250)" marker-end="url(#a6)"></line>
+                  <line x1="222" y1="78" x2="238" y2="65" stroke="oklch(0.70 0.165 250)" marker-end="url(#a6)"></line>
+                </svg></div>
+            </div>
+            <div class="lib-card__body">
+              <div class="row" style="gap: 6px; margin-bottom: 6px;"><span
+                  class="level level--fresher">Fresher</span><span class="badge">OAuth</span></div>
+              <h4>Hệ thống Đăng ký Auth</h4>
+              <p>Bài giải mẫu chi tiết với 12 phần, kèm capacity estimation và phân tích trade-offs.</p>
+            </div>
+            <div class="lib-card__foot"><span>by <b style="color: var(--fg);">Hà My</b></span><span><span
+                  class="rating">★ 4.4</span> · 9.0k views</span></div>
+          </a><a class="lib-card" href="solution.html">
+            <div class="lib-card__cover">
+              <div class="mini-arch"><svg viewBox="0 0 280 130">
+                  <defs>
+                    <marker id="a7" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                      <path d="M0,0 L6,3 L0,6 z" fill="oklch(0.70 0.165 250)"></path>
+                    </marker>
+                  </defs>
+                  <rect x="8" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="238" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <line x1="52" y1="55" x2="83" y2="42" stroke="oklch(0.70 0.165 250)" marker-end="url(#a7)"></line>
+                  <line x1="52" y1="65" x2="83" y2="78" stroke="oklch(0.70 0.165 250)" marker-end="url(#a7)"></line>
+                  <line x1="127" y1="40" x2="178" y2="40" stroke="oklch(0.70 0.165 250)" marker-end="url(#a7)"></line>
+                  <line x1="127" y1="80" x2="178" y2="80" stroke="oklch(0.70 0.165 250)" marker-end="url(#a7)"></line>
+                  <line x1="222" y1="42" x2="238" y2="55" stroke="oklch(0.70 0.165 250)" marker-end="url(#a7)"></line>
+                  <line x1="222" y1="78" x2="238" y2="65" stroke="oklch(0.70 0.165 250)" marker-end="url(#a7)"></line>
+                </svg></div>
+            </div>
+            <div class="lib-card__body">
+              <div class="row" style="gap: 6px; margin-bottom: 6px;"><span
+                  class="level level--fresher">Fresher</span><span class="badge">Beginner</span></div>
+              <h4>TinyURL Lite (FR-only)</h4>
+              <p>Bài giải mẫu chi tiết với 12 phần, kèm capacity estimation và phân tích trade-offs.</p>
+            </div>
+            <div class="lib-card__foot"><span>by <b style="color: var(--fg);">An Nguyễn</b></span><span><span
+                  class="rating">★ 4.3</span> · 1.2k views</span></div>
+          </a><a class="lib-card" href="solution.html">
+            <div class="lib-card__cover">
+              <div class="mini-arch"><svg viewBox="0 0 280 130">
+                  <defs>
+                    <marker id="a8" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                      <path d="M0,0 L6,3 L0,6 z" fill="oklch(0.70 0.165 250)"></path>
+                    </marker>
+                  </defs>
+                  <rect x="8" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="83" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="28" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="178" y="68" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <rect x="238" y="48" width="44" height="24" rx="5" fill="oklch(0.245 0.009 255)"
+                    stroke="oklch(0.36 0.011 255)"></rect>
+                  <line x1="52" y1="55" x2="83" y2="42" stroke="oklch(0.70 0.165 250)" marker-end="url(#a8)"></line>
+                  <line x1="52" y1="65" x2="83" y2="78" stroke="oklch(0.70 0.165 250)" marker-end="url(#a8)"></line>
+                  <line x1="127" y1="40" x2="178" y2="40" stroke="oklch(0.70 0.165 250)" marker-end="url(#a8)"></line>
+                  <line x1="127" y1="80" x2="178" y2="80" stroke="oklch(0.70 0.165 250)" marker-end="url(#a8)"></line>
+                  <line x1="222" y1="42" x2="238" y2="55" stroke="oklch(0.70 0.165 250)" marker-end="url(#a8)"></line>
+                  <line x1="222" y1="78" x2="238" y2="65" stroke="oklch(0.70 0.165 250)" marker-end="url(#a8)"></line>
+                </svg></div>
+            </div>
+            <div class="lib-card__body">
+              <div class="row" style="gap: 6px; margin-bottom: 6px;"><span
+                  class="level level--senior">Senior</span><span class="badge">Pipeline</span></div>
+              <h4>Netflix Video Encoding</h4>
+              <p>Bài giải mẫu chi tiết với 12 phần, kèm capacity estimation và phân tích trade-offs.</p>
+            </div>
+            <div class="lib-card__foot"><span>by <b style="color: var(--fg);">Tuấn Cao</b></span><span><span
+                  class="rating">★ 4.8</span> · 6.7k views</span></div>
+          </a></div>
+      </div>
+    </div>
+  </div>
+  <script src="static-nav.js"></script>
+</body>
+
+</html>

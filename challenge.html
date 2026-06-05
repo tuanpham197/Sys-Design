@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rút Gọn URL · System Design Interview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <nav class="topnav"><a class="topnav__brand" href="dashboard.html" style="color: inherit; padding: 0px;"><span
+          class="logo"></span><span>SysDesign</span><small>v1.0</small></a>
+      <div class="topnav__links"><a href="dashboard.html" class="topnav__link">Dashboard</a><a href="challenges.html"
+          class="topnav__link active">Challenges</a><a href="editor.html" class="topnav__link">Solution</a><a
+          href="library.html" class="topnav__link">Library</a><a href="profile.html" class="topnav__link">Profile</a>
+      </div>
+      <div class="topnav__spacer"></div>
+      <div class="topnav__right">
+        <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.3-4.3"></path>
+          </svg><input placeholder="Tìm challenge, giải pháp, khái niệm..."><kbd>⌘K</kbd></div><button
+          class="btn btn--icon btn--ghost" title="Notifications"><svg width="16" height="16" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2H4.5zM10 20a2 2 0 1 0 4 0"></path>
+          </svg></button><a href="profile.html" class="avatar" title="An Nguyen">AN</a>
+      </div>
+    </nav>
+    <div class="page" data-screen-label="04 Challenge Detail">
+      <div class="page__crumbs"><a href="challenges.html"
+          style="cursor: pointer; color: var(--accent-strong);">Challenges</a><span
+          class="sep">/</span><span>Junior</span><span class="sep">/</span><span style="color: var(--fg);">Rút Gọn
+          URL</span></div>
+      <div class="detail-hero">
+        <div class="row" style="gap: 8px;"><span class="level level--junior">Junior</span><span class="badge"><svg
+              width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg> 60 phút</span><span class="badge badge--blue">+120 XP</span><span class="badge badge--plum">Bài tuần
+            26</span></div>
+        <h1>Thiết kế hệ thống Rút Gọn URL</h1>
+        <p class="lede">Xây dựng một dịch vụ tương tự bit.ly cho phép người dùng tạo các mã ngắn dẫn về URL gốc. Hệ
+          thống cần phục vụ 10M người dùng hằng ngày, tạo ~100M URL mới mỗi ngày, xử lý ~10 tỷ lượt click mỗi tháng và
+          đảm bảo độ trễ redirect dưới 50ms (p99).</p>
+        <div class="detail-meta"><span class="badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path>
+            </svg> 1,284 người đã thử</span><span class="badge"><svg width="11" height="11" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l2.7 6 6.3.6-4.8 4.3 1.5 6.4L12 17l-5.7 3.3L7.8 14 3 9.6 9.3 9z"></path>
+            </svg> 4.6 (412 đánh giá)</span><span class="badge"><svg width="11" height="11" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="2.5"></circle>
+              <circle cx="6" cy="18" r="2.5"></circle>
+              <circle cx="18" cy="12" r="2.5"></circle>
+              <path d="M6 8.5v7M8.5 6h2.5a3 3 0 0 1 3 3v3M15.5 13c-1 .5-2 1.5-2 3v1.5"></path>
+            </svg> 78 lời giải mẫu</span></div>
+      </div>
+      <div class="detail-layout">
+        <div class="col" style="gap: 20px;">
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Functional Requirements (FRs)</h3><span class="kicker">5 yêu cầu</span>
+            </div>
+            <ul class="req-list">
+              <li><span class="num">FR-01</span>
+                <div><strong>Tạo mã ngắn.</strong> <span class="muted">Người dùng nhập URL dài, hệ thống trả về mã 7 ký
+                    tự duy nhất.</span></div>
+              </li>
+              <li><span class="num">FR-02</span>
+                <div><strong>Chuyển hướng.</strong> <span class="muted">Khi truy cập mã ngắn, hệ thống redirect 301/302
+                    về URL gốc.</span></div>
+              </li>
+              <li><span class="num">FR-03</span>
+                <div><strong>Tuỳ chỉnh alias.</strong> <span class="muted">Cho phép người dùng đặt alias tự chọn (nếu
+                    chưa tồn tại).</span></div>
+              </li>
+              <li><span class="num">FR-04</span>
+                <div><strong>Hạn sử dụng.</strong> <span class="muted">Người dùng có thể đặt thời hạn cho mã
+                    ngắn.</span></div>
+              </li>
+              <li><span class="num">FR-05</span>
+                <div><strong>Phân tích click.</strong> <span class="muted">Đếm số lượt click, thiết bị, vị trí,
+                    referrer.</span></div>
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Non-Functional Requirements (NFRs)</h3><span class="kicker">4 thuộc tính chất
+                lượng</span>
+            </div>
+            <ul class="req-list">
+              <li><span class="num">NFR-01</span>
+                <div><strong>Độ trễ.</strong> <span class="muted">Redirect p99 &lt; 50ms.</span>
+                  <div style="margin-top: 4px;"><span class="badge badge--blue">p99 &lt; 50ms</span></div>
+                </div>
+              </li>
+              <li><span class="num">NFR-02</span>
+                <div><strong>Khả dụng.</strong> <span class="muted">99.99% uptime — tối đa 52 phút downtime/năm.</span>
+                  <div style="margin-top: 4px;"><span class="badge badge--blue">99.99%</span></div>
+                </div>
+              </li>
+              <li><span class="num">NFR-03</span>
+                <div><strong>Mở rộng.</strong> <span class="muted">100M URL mới/ngày, 10B click/tháng.</span>
+                  <div style="margin-top: 4px;"><span class="badge badge--blue">100M/day</span></div>
+                </div>
+              </li>
+              <li><span class="num">NFR-04</span>
+                <div><strong>Bảo mật.</strong> <span class="muted">Chống abuse: chặn URL độc, rate limit IP.</span>
+                  <div style="margin-top: 4px;"><span class="badge badge--blue">Rate-limited</span></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Capacity Estimation gợi ý</h3><span class="kicker">SRs</span>
+            </div>
+            <div class="codeblock"># Giả định
+              DAU = 10,000,000
+              URL mới / DAU / ngày = 10
+              URL mới / ngày = 100M
+              Tỷ lệ Read:Write = 100:1 → 10B click / tháng
+              Kích thước record = ~500B → 50 TB sau 12 tháng (chưa nhân replicas)
+              Throughput peak = 100M / 86400 ≈ 1.2K wps ×3 burst → 4K wps</div>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Gợi ý phương pháp tiếp cận</h3><button class="btn btn--ghost btn--sm">Ẩn gợi
+                ý</button>
+            </div>
+            <ol class="muted" style="padding-left: 18px; line-height: 1.7; font-size: 13.5px;">
+              <li>Bắt đầu bằng việc làm rõ tỷ lệ Read:Write — nó quyết định chiến lược cache.</li>
+              <li>So sánh 3 cách sinh ID: hash MD5, counter + Base62, Snowflake. Phân tích trade-off.</li>
+              <li>Vẽ HLD: Client → CDN → API GW → Redirect Service → Cache → DB.</li>
+              <li>Tính dung lượng cache cho 20% URL active để đạt 95% hit rate.</li>
+              <li>Khi nào cần sharding? Theo prefix mã ngắn hay theo userId?</li>
+            </ol>
+          </div>
+        </div>
+        <div class="col" style="gap: 16px; position: sticky; top: 80px; align-self: start;">
+          <div class="sidecard" style="padding: 0px;">
+            <div style="padding: 18px;">
+              <div class="kicker" style="margin-bottom: 8px;">SẴN SÀNG?</div>
+              <h3 style="margin: 0px 0px 4px; font-size: 16px;">Bắt đầu giải</h3>
+              <p class="faint" style="font-size: 12.5px; margin: 0px 0px 14px;">Giải pháp tự lưu mỗi 30 giây. Có thể
+                dừng và tiếp tục sau.</p><a class="btn btn--primary btn--lg" href="editor.html"
+                style="width: 100%; justify-content: center;"><svg width="14" height="14" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 4l13 8-13 8z"></path>
+                </svg> Mở Solution Editor</a>
+              <div class="row" style="margin-top: 10px; gap: 8px;"><button class="btn btn--sm"
+                  style="flex: 1 1 0%; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a5 5 0 0 0-5 5v4l-3 3h16l-3-3V8a5 5 0 0 0-5-5zM12 17v5"></path>
+                  </svg> Đánh dấu</button><button class="btn btn--sm"
+                  style="flex: 1 1 0%; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="6" r="3"></circle>
+                    <circle cx="18" cy="18" r="3"></circle>
+                    <path d="M8.5 10.5l7-3M8.5 13.5l7 3"></path>
+                  </svg> Chia sẻ</button></div>
+            </div>
+          </div>
+          <div class="sidecard">
+            <h3 class="card__title" style="margin-bottom: 12px;">Tham số hệ thống (SRs)</h3>
+            <div class="kv"><span>DAU</span><span>10M</span></div>
+            <div class="kv"><span>Read : Write</span><span>100 : 1</span></div>
+            <div class="kv"><span>Storage / năm</span><span>~36 TB</span></div>
+            <div class="kv"><span>Bandwidth peak</span><span>~5 Gbps</span></div>
+            <div class="kv"><span>Cache hit target</span><span>≥ 95%</span></div>
+          </div>
+          <div class="sidecard">
+            <h3 class="card__title" style="margin-bottom: 12px;">Khái niệm bạn cần</h3>
+            <div class="col" style="gap: 8px;">
+              <div class="row" style="gap: 10px; padding: 6px 0px; color: var(--fg-muted); font-size: 13px;"><svg
+                  width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 8l-5 4 5 4M15 8l5 4-5 4M14 4l-4 16"></path>
+                </svg><span>Base62 Encoding</span><span class="spacer"></span><svg width="12" height="12"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" class="faint">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg></div>
+              <div class="row" style="gap: 10px; padding: 6px 0px; color: var(--fg-muted); font-size: 13px;"><svg
+                  width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 18l9 5 9-5"></path>
+                </svg><span>Consistent Hashing</span><span class="spacer"></span><svg width="12" height="12"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" class="faint">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg></div>
+              <div class="row" style="gap: 10px; padding: 6px 0px; color: var(--fg-muted); font-size: 13px;"><svg
+                  width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 3L4 14h7l-1 7 9-11h-7z"></path>
+                </svg><span>Read-through Cache</span><span class="spacer"></span><svg width="12" height="12"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" class="faint">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg></div>
+              <div class="row" style="gap: 10px; padding: 6px 0px; color: var(--fg-muted); font-size: 13px;"><svg
+                  width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path>
+                </svg><span>CAP Theorem</span><span class="spacer"></span><svg width="12" height="12"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" class="faint">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="static-nav.js"></script>
+</body>
+
+</html>

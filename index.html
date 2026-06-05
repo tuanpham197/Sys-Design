@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SysDesign · Mục lục thiết kế</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .index-page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 56px 40px 100px;
+    }
+    .index-hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: flex-end;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 40px;
+    }
+    .index-hero h1 {
+      font-size: 44px; font-weight: 600; letter-spacing: -0.025em;
+      margin: 12px 0 12px;
+      line-height: 1.05;
+    }
+    .index-hero h1 .gradient {
+      background: linear-gradient(120deg, var(--accent-strong), var(--plum));
+      -webkit-background-clip: text;
+      background-clip: text; color: transparent;
+    }
+    .index-hero p { color: var(--fg-muted); font-size: 16px; line-height: 1.55; max-width: 640px; margin: 0; }
+    .index-hero .right {
+      display: flex; flex-direction: column; gap: 8px;
+      align-items: flex-end;
+      color: var(--fg-muted); font-size: 12.5px;
+      font-family: var(--font-mono);
+    }
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 18px;
+    }
+    .page-card {
+      display: flex; flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      text-decoration: none; color: inherit;
+      transition: border-color .2s, transform .15s;
+    }
+    .page-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+    .page-card__cover {
+      aspect-ratio: 16 / 10;
+      background:
+        radial-gradient(circle at 30% 20%, oklch(0.30 0.12 250 / 0.4), transparent 55%),
+        var(--bg-soft);
+      border-bottom: 1px solid var(--line-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-card__cover .num {
+      position: absolute; top: 16px; left: 18px;
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--accent-strong);
+      text-transform: uppercase;
+    }
+    .page-card__cover .preview {
+      position: absolute; inset: 36px 24px 24px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .preview__bar {
+      height: 18px;
+      display: flex; align-items: center; gap: 4px;
+      padding: 0 8px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .preview__bar i {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--line);
+    }
+    .preview__body { flex: 1; padding: 8px; }
+
+    /* mini-sketches for each page preview */
+    .sk-rows { display: flex; flex-direction: column; gap: 4px; }
+    .sk-rows i { display: block; height: 6px; border-radius: 2px; background: var(--line-soft); }
+    .sk-rows i.accent { background: var(--accent-soft); }
+    .sk-rows i.short { width: 50%; }
+    .sk-rows i.mid   { width: 75%; }
+    .sk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .sk-grid > i { aspect-ratio: 1.6; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line); }
+    .sk-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; height: 100%; }
+    .sk-cards > i { background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line); }
+    .sk-side { display: grid; grid-template-columns: 1fr 2fr; gap: 6px; height: 100%; }
+    .sk-side > i { background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line); }
+    .sk-chart {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px;
+      height: 100%; align-items: end;
+    }
+    .sk-chart > i {
+      background: var(--accent-soft);
+      border-radius: 1px;
+    }
+    .sk-canvas {
+      position: relative; height: 100%;
+      background-image: radial-gradient(circle at 1px 1px, var(--line-soft) 1px, transparent 1px);
+      background-size: 10px 10px;
+    }
+    .sk-canvas i {
+      position: absolute;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+    }
+    .sk-auth { display: grid; place-items: center; height: 100%; }
+    .sk-auth div { width: 60%; }
+
+    .page-card__body { padding: 16px 18px 18px; }
+    .page-card__body h3 {
+      margin: 0 0 6px;
+      font-size: 16px; font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .page-card__body p {
+      margin: 0;
+      color: var(--fg-muted);
+      font-size: 13px; line-height: 1.5;
+    }
+    .page-card__foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 18px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12px; color: var(--fg-faint);
+    }
+    .page-card__open {
+      color: var(--accent-strong);
+      font-weight: 500;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .page-card:hover .page-card__open { color: var(--accent); }
+
+    .tokens {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line-soft);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+    }
+    .tokens h2 { font-size: 22px; margin: 0 0 8px; letter-spacing: -0.015em; }
+    .tokens .desc { color: var(--fg-muted); font-size: 13.5px; line-height: 1.55; }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .sw {
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-md);
+      padding: 8px; padding-top: 0;
+    }
+    .sw .chip {
+      height: 56px; border-radius: 6px; margin-bottom: 8px;
+      margin-top: 8px;
+      border: 1px solid oklch(1 0 0 / 0.04);
+    }
+    .sw .name { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg); }
+    .sw .val  { font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-faint); margin-top: 1px; }
+
+    @media (max-width: 720px) {
+      .index-page { padding: 40px 20px 60px; }
+      .index-hero { grid-template-columns: 1fr; gap: 16px; }
+      .index-hero .right { align-items: flex-start; }
+      .tokens { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="index-page">
+    <header class="index-hero">
+      <div>
+        <div class="kicker">SYSDESIGN · DESIGN INDEX</div>
+        <h1>Tất cả màn hình <br/><span class="gradient">đã được thiết kế.</span></h1>
+        <p>Mỗi trang là một file HTML độc lập, dùng chung design system (<code class="mono">styles.css</code>) và shared components (<code class="mono">bundle.jsx</code>). Nhấp vào một thẻ để mở trang đó.</p>
+      </div>
+      <div class="right">
+        <span>8 SCREENS</span>
+        <span>1 DESIGN SYSTEM</span>
+        <span>UPDATED — TUẦN 26 · 2026</span>
+      </div>
+    </header>
+
+    <div class="pages-grid">
+
+      <a class="page-card" href="auth.html">
+        <div class="page-card__cover">
+          <div class="num">PAGE 01</div>
+          <div class="preview">
+            <div class="preview__bar"><i></i><i></i><i></i></div>
+            <div class="preview__body sk-auth">
+              <div class="sk-rows">
+                <i class="short"></i>
+                <i></i>
+                <i></i>
+                <i class="accent"></i>
+                <i class="short"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page-card__body">
+          <h3>Đăng nhập · Đăng ký</h3>
+          <p>Auth page với dark hero (grid background + gradient), social login Google/GitHub, chọn cấp độ kinh nghiệm khi tạo tài khoản.</p>
+        </div>
+        <div class="page-card__foot">
+          <span>Auth · 1 layout · 2 modes</span>
+          <span class="page-card__open">Mở →</span>
+        </div>
+      </a>
+
+      <a class="page-card" href="dashboard.html">
+        <div class="page-card__cover">
+          <div class="num">PAGE 02</div>
+          <div class="preview">
+            <div class="preview__bar"><i></i><i></i><i></i></div>
+            <div class="preview__body">
+              <div class="sk-grid" style="margin-bottom: 6px;">
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <div class="sk-side" style="height: calc(100% - 28px);">
+                <div class="sk-cards">
+                  <i style="background: var(--accent-soft); border-color: var(--accent);"></i><i></i>
+                </div>
+                <div class="sk-rows">
+                  <i></i><i class="mid"></i><i class="short"></i><i></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page-card__body">
+          <h3>Dashboard cá nhân</h3>
+          <p>Bài tuần nổi bật, 4 thống kê chính, heatmap 6 tháng, kỹ năng, hoạt động gần đây, xếp hạng cộng đồng.</p>
+        </div>
+        <div class="page-card__foot">
+          <span>Home · Stats · Activity feed</span>
+          <span class="page-card__open">Mở →</span>
+        </div>
+      </a>
+
+      <a class="page-card" href="challenges.html">
+        <div class="page-card__cover">
+          <div class="num">PAGE 03</div>
+          <div class="preview">
+            <div class="preview__bar"><i></i><i></i><i></i></div>
+            <div class="preview__body">
+              <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 5px;">
+                <i style="grid-column: span 3; height: 12px; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line);"></i>
+                <i style="aspect-ratio: 1.3; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line);"></i>
+                <i style="aspect-ratio: 1.3; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--accent);"></i>
+                <i style="aspect-ratio: 1.3; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line);"></i>
+                <i style="aspect-ratio: 1.3; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line);"></i>
+                <i style="aspect-ratio: 1.3; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line);"></i>
+                <i style="aspect-ratio: 1.3; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line);"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page-card__body">
+          <h3>Danh sách bài toán</h3>
+          <p>Catalog 124 bài toán. Lọc theo cấp độ Fresher → Senior, trạng thái new / đang làm / đã giải, tag, công nghệ.</p>
+        </div>
+        <div class="page-card__foot">
+          <span>List · Filter · Search</span>
+          <span class="page-card__open">Mở →</span>
+        </div>
+      </a>
+
+      <a class="page-card" href="challenge.html">
+        <div class="page-card__cover">
+          <div class="num">PAGE 04</div>
+          <div class="preview">
+            <div class="preview__bar"><i></i><i></i><i></i></div>
+            <div class="preview__body">
+              <div class="sk-side">
+                <div class="sk-rows" style="grid-row: 2;">
+                  <i></i><i class="mid"></i><i></i>
+                </div>
+                <div class="sk-rows">
+                  <i class="mid"></i>
+                  <i class="accent" style="height: 14px;"></i>
+                  <i></i><i></i><i class="short"></i><i></i><i></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page-card__body">
+          <h3>Chi tiết bài toán</h3>
+          <p>Đề bài, Functional Requirements, Non-Functional Requirements, capacity estimation, hints, sidebar tham số &amp; khái niệm liên quan.</p>
+        </div>
+        <div class="page-card__foot">
+          <span>Detail · FRs/NFRs/SRs</span>
+          <span class="page-card__open">Mở →</span>
+        </div>
+      </a>
+
+      <a class="page-card" href="editor.html">
+        <div class="page-card__cover">
+          <div class="num">PAGE 05</div>
+          <div class="preview">
+            <div class="preview__bar"><i></i><i></i><i></i></div>
+            <div class="preview__body">
+              <div style="display: grid; grid-template-columns: 30px 1fr 26px; gap: 4px; height: 100%;">
+                <div class="sk-rows">
+                  <i style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                  <i class="accent" style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                </div>
+                <div class="sk-canvas">
+                  <i style="top: 20%; left: 8%; width: 22%; height: 18%; background: var(--surface);"></i>
+                  <i style="top: 20%; left: 38%; width: 22%; height: 18%; border-color: var(--accent); background: var(--accent-soft);"></i>
+                  <i style="top: 20%; left: 68%; width: 22%; height: 18%;"></i>
+                  <i style="top: 60%; left: 23%; width: 22%; height: 18%;"></i>
+                  <i style="top: 60%; left: 53%; width: 22%; height: 18%;"></i>
+                </div>
+                <div class="sk-rows">
+                  <i style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page-card__body">
+          <h3>Solution Editor</h3>
+          <p>Workspace 3 cột: checklist 13 mục bên trái, canvas vẽ diagram / API / DB / sequence ở giữa, trợ lý AI &amp; tiêu chí chấm bên phải.</p>
+        </div>
+        <div class="page-card__foot">
+          <span>Editor · Canvas · 4 sub-tabs</span>
+          <span class="page-card__open">Mở →</span>
+        </div>
+      </a>
+
+      <a class="page-card" href="library.html">
+        <div class="page-card__cover">
+          <div class="num">PAGE 06</div>
+          <div class="preview">
+            <div class="preview__bar"><i></i><i></i><i></i></div>
+            <div class="preview__body">
+              <div style="display: grid; grid-template-columns: 60px 1fr; gap: 4px; height: 100%;">
+                <div class="sk-rows">
+                  <i style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;">
+                  <i style="aspect-ratio: 0.9; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line);"></i>
+                  <i style="aspect-ratio: 0.9; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line);"></i>
+                  <i style="aspect-ratio: 0.9; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line);"></i>
+                  <i style="aspect-ratio: 0.9; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--accent);"></i>
+                  <i style="aspect-ratio: 0.9; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line);"></i>
+                  <i style="aspect-ratio: 0.9; background: var(--surface-2); border-radius: 3px; border: 1px solid var(--line);"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page-card__body">
+          <h3>Thư viện giải pháp mẫu</h3>
+          <p>247 giải pháp được đánh giá cao. Mỗi card có mini-architecture preview, đánh giá, lượt xem, tác giả. Facet filter ở sidebar.</p>
+        </div>
+        <div class="page-card__foot">
+          <span>Browse · Facet filter</span>
+          <span class="page-card__open">Mở →</span>
+        </div>
+      </a>
+
+      <a class="page-card" href="solution.html">
+        <div class="page-card__cover">
+          <div class="num">PAGE 07</div>
+          <div class="preview">
+            <div class="preview__bar"><i></i><i></i><i></i></div>
+            <div class="preview__body">
+              <div style="display: grid; grid-template-columns: 40px 1fr 50px; gap: 4px; height: 100%;">
+                <div class="sk-rows">
+                  <i style="height: 3px;"></i>
+                  <i class="accent" style="height: 3px;"></i>
+                  <i style="height: 3px;"></i>
+                  <i style="height: 3px;"></i>
+                  <i style="height: 3px;"></i>
+                  <i style="height: 3px;"></i>
+                </div>
+                <div class="sk-rows">
+                  <i style="height: 12px; background: linear-gradient(90deg, var(--accent-soft), var(--surface-2)); border-radius: 3px;"></i>
+                  <i class="short" style="height: 6px;"></i>
+                  <i style="height: 4px;"></i>
+                  <i class="mid" style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                  <i class="short" style="height: 4px;"></i>
+                  <i style="height: 4px;"></i>
+                </div>
+                <div class="sk-rows">
+                  <i style="height: 12px;"></i>
+                  <i style="height: 8px;"></i>
+                  <i style="height: 8px;"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page-card__body">
+          <h3>Chi tiết giải pháp</h3>
+          <p>Đọc lại bài giải mẫu: hero với tác giả &amp; rating, TOC scroll-spy 11 mục, kèm trade-off table và phần thảo luận cộng đồng.</p>
+        </div>
+        <div class="page-card__foot">
+          <span>Detail · TOC · Comments</span>
+          <span class="page-card__open">Mở →</span>
+        </div>
+      </a>
+
+      <a class="page-card" href="profile.html">
+        <div class="page-card__cover">
+          <div class="num">PAGE 08</div>
+          <div class="preview">
+            <div class="preview__bar"><i></i><i></i><i></i></div>
+            <div class="preview__body">
+              <div class="sk-rows">
+                <i style="height: 16px; background: linear-gradient(90deg, var(--accent-soft), var(--surface-2));"></i>
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 4px; margin-top: 6px;">
+                  <div class="sk-rows">
+                    <i style="height: 4px;"></i>
+                    <i style="height: 4px;"></i>
+                    <i style="height: 4px;"></i>
+                    <i style="height: 4px;"></i>
+                  </div>
+                  <div class="sk-chart">
+                    <i style="height: 30%;"></i><i style="height: 50%;"></i><i style="height: 40%;"></i><i style="height: 70%;"></i><i style="height: 55%;"></i><i style="height: 80%;"></i><i style="height: 65%;"></i><i style="height: 90%;"></i><i style="height: 75%;"></i><i style="height: 85%;"></i><i style="height: 60%;"></i><i style="height: 95%;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page-card__body">
+          <h3>Hồ sơ cá nhân</h3>
+          <p>Hero với XP &amp; avatar gradient, bảng bài đã giải gần đây, huy hiệu, mục tiêu mùa, heatmap 6 tháng hoạt động.</p>
+        </div>
+        <div class="page-card__foot">
+          <span>Profile · Achievements</span>
+          <span class="page-card__open">Mở →</span>
+        </div>
+      </a>
+
+    </div>
+
+    <section class="tokens">
+      <div>
+        <h2>Design tokens</h2>
+        <p class="desc">Tất cả màn hình dùng chung một bộ token định nghĩa trong <code class="mono">styles.css</code>. Có thể paste thẳng các biến này vào Figma Variables.</p>
+        <p class="desc" style="margin-top: 12px;">Typography: <b style="color: var(--fg)">Geist</b> (UI) &amp; <b style="color: var(--fg)">Geist Mono</b> (code, số liệu).</p>
+        <p class="desc" style="margin-top: 12px;"><a href="all-in-one.html" style="color: var(--accent-strong);">→ Mở phiên bản SPA tất-cả-trong-một</a></p>
+      </div>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background: oklch(0.16 0.006 255)"></div><div class="name">bg</div><div class="val">oklch(.16 .006 255)</div></div>
+        <div class="sw"><div class="chip" style="background: oklch(0.21 0.008 255)"></div><div class="name">surface</div><div class="val">oklch(.21 .008 255)</div></div>
+        <div class="sw"><div class="chip" style="background: oklch(0.225 0.009 255)"></div><div class="name">card</div><div class="val">oklch(.225 .009 255)</div></div>
+        <div class="sw"><div class="chip" style="background: oklch(0.30 0.010 255)"></div><div class="name">line</div><div class="val">oklch(.30 .010 255)</div></div>
+        <div class="sw"><div class="chip" style="background: oklch(0.96 0.004 255)"></div><div class="name">fg</div><div class="val">oklch(.96 .004 255)</div></div>
+        <div class="sw"><div class="chip" style="background: oklch(0.72 0.010 255)"></div><div class="name">fg-muted</div><div class="val">oklch(.72 .010 255)</div></div>
+        <div class="sw"><div class="chip" style="background: oklch(0.70 0.165 250)"></div><div class="name">accent</div><div class="val">oklch(.70 .165 250)</div></div>
+        <div class="sw"><div class="chip" style="background: oklch(0.74 0.15 158)"></div><div class="name">ok</div><div class="val">oklch(.74 .15 158)</div></div>
+        <div class="sw"><div class="chip" style="background: oklch(0.80 0.15 78)"></div><div class="name">warn</div><div class="val">oklch(.80 .15 78)</div></div>
+        <div class="sw"><div class="chip" style="background: oklch(0.68 0.20 25)"></div><div class="name">bad</div><div class="val">oklch(.68 .20 25)</div></div>
+        <div class="sw"><div class="chip" style="background: oklch(0.78 0.10 215)"></div><div class="name">info</div><div class="val">oklch(.78 .10 215)</div></div>
+        <div class="sw"><div class="chip" style="background: oklch(0.70 0.16 305)"></div><div class="name">plum</div><div class="val">oklch(.70 .16 305)</div></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

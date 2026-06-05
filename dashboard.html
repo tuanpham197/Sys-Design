@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · System Design Interview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <nav class="topnav"><a class="topnav__brand" href="dashboard.html" style="color: inherit; padding: 0px;"><span
+          class="logo"></span><span>SysDesign</span><small>v1.0</small></a>
+      <div class="topnav__links"><a href="dashboard.html" class="topnav__link active">Dashboard</a><a
+          href="challenges.html" class="topnav__link">Challenges</a><a href="editor.html"
+          class="topnav__link">Solution</a><a href="library.html" class="topnav__link">Library</a><a href="profile.html"
+          class="topnav__link">Profile</a></div>
+      <div class="topnav__spacer"></div>
+      <div class="topnav__right">
+        <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.3-4.3"></path>
+          </svg><input placeholder="Tìm challenge, giải pháp, khái niệm..."><kbd>⌘K</kbd></div><button
+          class="btn btn--icon btn--ghost" title="Notifications"><svg width="16" height="16" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2H4.5zM10 20a2 2 0 1 0 4 0"></path>
+          </svg></button><a href="profile.html" class="avatar" title="An Nguyen">AN</a>
+      </div>
+    </nav>
+    <div class="page" data-screen-label="02 Dashboard">
+      <div class="page__head">
+        <div>
+          <div class="kicker">TUẦN 26 · 2026</div>
+          <h1 class="page__title">Chào buổi sáng, An 👋</h1>
+          <p class="page__sub">Bạn còn <b style="color: var(--fg);">5 ngày</b> để hoàn thành bài toán tuần này. Hãy tập
+            trung vào phần NFRs &amp; HLD.</p>
+        </div>
+        <div class="row"><a class="btn" href="profile.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v13M6 11l6 6 6-6M5 21h14"></path>
+            </svg> Xuất tiến độ</a><a class="btn btn--primary" href="editor.html"><svg width="14" height="14"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M7 4l13 8-13 8z"></path>
+            </svg> Tiếp tục bài hiện tại</a></div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat__kicker"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12l5 5L20 7"></path>
+            </svg> Bài đã giải</div>
+          <div class="stat__value">47</div>
+          <div class="stat__delta">↑ +6 tuần này</div>
+        </div>
+        <div class="stat">
+          <div class="stat__kicker"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l2.7 6 6.3.6-4.8 4.3 1.5 6.4L12 17l-5.7 3.3L7.8 14 3 9.6 9.3 9z"></path>
+            </svg> Điểm trung bình</div>
+          <div class="stat__value">82.4</div>
+          <div class="stat__delta">↑ +2.1</div>
+        </div>
+        <div class="stat">
+          <div class="stat__kicker"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c1 4 4 5 4 9a4 4 0 1 1-8 0c0-2 1-3 2-4-.5 2 .5 3 2 3 .5-3-1-5 0-8z"></path>
+            </svg> Streak</div>
+          <div class="stat__value">12</div>
+          <div class="stat__delta">↑ ngày liên tục</div>
+        </div>
+        <div class="stat">
+          <div class="stat__kicker"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19V5M5 12l7-7 7 7"></path>
+            </svg> Xếp hạng</div>
+          <div class="stat__value">#138</div>
+          <div class="stat__delta">↑ +24</div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="col" style="gap: 20px;">
+          <div class="weekly">
+            <div class="weekly__corner">★ BÀI TUẦN NÀY</div>
+            <div class="row" style="gap: 8px;"><span class="level level--junior">Junior</span><span class="badge"><svg
+                  width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg> hạn 5 ngày</span><span class="badge badge--blue">+120 XP</span></div>
+            <h2>Thiết kế hệ thống Rút Gọn URL (URL Shortener)</h2>
+            <p>Xây dựng một dịch vụ rút gọn URL như bit.ly: hỗ trợ 100M URL/ngày, đảm bảo độ trễ p99 &lt; 50ms, có khả
+              năng phân tích lượt click theo thời gian thực.</p>
+            <div class="row" style="margin-top: 18px; gap: 10px;"><a class="btn btn--primary" href="challenge.html"><svg
+                  width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg> Xem đề bài</a><a class="btn" href="editor.html"><svg width="14" height="14" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"></path>
+                </svg> Mở giải pháp đang làm</a><span class="faint" style="font-size: 12px; margin-left: auto;">Bạn đã
+                hoàn thành 3/12 mục</span></div>
+            <div class="meter" style="margin-top: 10px;"><i style="width: 25%;"></i></div>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Hoạt động 6 tháng qua</h3>
+              <div class="row" style="gap: 6px; font-size: 11px; color: var(--fg-faint);"><span>ít</span><i
+                  style="width: 10px; height: 10px; border-radius: 2px; background: oklch(0.24 0.008 255);"></i><i
+                  style="width: 10px; height: 10px; border-radius: 2px; background: oklch(0.32 0.06 250);"></i><i
+                  style="width: 10px; height: 10px; border-radius: 2px; background: oklch(0.42 0.1 250);"></i><i
+                  style="width: 10px; height: 10px; border-radius: 2px; background: oklch(0.55 0.14 250);"></i><i
+                  style="width: 10px; height: 10px; border-radius: 2px; background: oklch(0.7 0.165 250);"></i><span>nhiều</span>
+              </div>
+            </div>
+            <div class="heatmap"><i></i><i class="l4"></i><i></i><i class="l2"></i><i class="l1"></i><i
+                class="l2"></i><i class="l2"></i><i></i><i class="l3"></i><i class="l2"></i><i></i><i></i><i
+                class="l3"></i><i></i><i></i><i class="l2"></i><i class="l4"></i><i class="l2"></i><i class="l2"></i><i
+                class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i
+                class="l4"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l3"></i><i
+                class="l2"></i><i class="l4"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i></i><i
+                class="l2"></i><i class="l4"></i><i class="l4"></i><i class="l2"></i><i></i><i class="l1"></i><i></i><i
+                class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i
+                class="l2"></i><i></i><i></i><i class="l1"></i><i></i><i></i><i class="l2"></i><i
+                class="l2"></i><i></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i
+                class="l3"></i><i></i><i></i><i class="l3"></i><i></i><i></i><i></i><i class="l2"></i><i
+                class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i
+                class="l3"></i><i class="l4"></i><i class="l3"></i><i class="l2"></i><i></i><i
+                class="l3"></i><i></i><i></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l3"></i><i
+                class="l4"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i></i><i
+                class="l3"></i><i></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i
+                class="l4"></i><i class="l4"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i></i><i
+                class="l4"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l1"></i><i
+                class="l2"></i><i class="l3"></i><i class="l4"></i><i></i><i class="l2"></i><i class="l4"></i><i
+                class="l4"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i></i><i class="l2"></i><i
+                class="l4"></i><i class="l1"></i><i class="l3"></i><i class="l4"></i><i></i><i></i><i class="l3"></i><i
+                class="l1"></i><i class="l3"></i><i></i><i class="l3"></i><i class="l2"></i><i></i><i></i><i
+                class="l4"></i><i class="l2"></i><i class="l3"></i><i></i><i class="l3"></i><i class="l3"></i><i></i><i
+                class="l2"></i><i></i><i></i><i></i><i class="l4"></i><i class="l1"></i><i></i><i></i><i
+                class="l1"></i><i class="l2"></i><i class="l4"></i><i></i><i></i><i class="l3"></i><i class="l2"></i><i
+                class="l4"></i><i></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i></i><i class="l2"></i><i
+                class="l4"></i><i class="l2"></i><i></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i
+                class="l2"></i><i class="l3"></i><i></i><i class="l1"></i><i></i><i></i><i class="l2"></i><i
+                class="l1"></i><i class="l3"></i><i class="l2"></i><i></i><i class="l1"></i><i class="l4"></i><i
+                class="l2"></i></div>
+            <div class="row"
+              style="margin-top: 14px; justify-content: space-between; font-size: 12px; color: var(--fg-muted);">
+              <span><b style="color: var(--fg);">148</b> lần luyện trong 6 tháng</span><span>Streak dài nhất: <b
+                  style="color: var(--fg);">23 ngày</b></span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Đề xuất cho bạn</h3><a class="btn btn--ghost btn--sm" href="challenges.html">Xem
+                tất cả <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 6l6 6-6 6"></path>
+                </svg></a>
+            </div>
+            <div class="col" style="gap: 8px;">
+              <div class="feed__item" data-href="challenge.html" style="cursor: pointer;">
+                <div class="feed__dot" style="background: var(--accent-soft); color: var(--accent-strong);">/u</div>
+                <div class="feed__body">
+                  <div class="row" style="gap: 8px;"><b>Rút Gọn URL</b><span class="level level--junior">Junior</span>
+                  </div>
+                  <div class="faint" style="font-size: 12px; margin-top: 2px;">Service biến URL dài thành mã ngắn 7 ký
+                    tự, hỗ trợ 100M req/ngày.</div>
+                </div>
+                <div class="feed__time">60 phút</div>
+              </div>
+              <div class="feed__item" data-href="challenge.html" style="cursor: pointer;">
+                <div class="feed__dot" style="background: var(--accent-soft); color: var(--accent-strong);">/f</div>
+                <div class="feed__body">
+                  <div class="row" style="gap: 8px;"><b>News Feed</b><span class="level level--middle">Middle</span>
+                  </div>
+                  <div class="faint" style="font-size: 12px; margin-top: 2px;">Feed cá nhân hoá realtime cho 100M người
+                    dùng — fan-out, ranking.</div>
+                </div>
+                <div class="feed__time">90 phút</div>
+              </div>
+              <div class="feed__item" data-href="challenge.html" style="cursor: pointer;">
+                <div class="feed__dot" style="background: var(--accent-soft); color: var(--accent-strong);">/r</div>
+                <div class="feed__body">
+                  <div class="row" style="gap: 8px;"><b>Rate Limiter phân tán</b><span
+                      class="level level--middle">Middle</span></div>
+                  <div class="faint" style="font-size: 12px; margin-top: 2px;">Giới hạn request API trên cụm gateway với
+                    độ chính xác cao.</div>
+                </div>
+                <div class="feed__time">75 phút</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col" style="gap: 20px;">
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Tiến độ kỹ năng</h3><span class="kicker">Junior</span>
+            </div>
+            <div class="skills">
+              <div class="skill-row"><span>Capacity Estimation</span>
+                <div class="meter"><i style="width: 78%;"></i></div><span>78</span>
+              </div>
+              <div class="skill-row"><span>API Design</span>
+                <div class="meter"><i style="width: 92%;"></i></div><span>92</span>
+              </div>
+              <div class="skill-row"><span>Database Schema</span>
+                <div class="meter"><i style="width: 65%;"></i></div><span>65</span>
+              </div>
+              <div class="skill-row"><span>Caching</span>
+                <div class="meter"><i style="width: 70%;"></i></div><span>70</span>
+              </div>
+              <div class="skill-row"><span>Sharding &amp; Replicas</span>
+                <div class="meter meter--amber"><i style="width: 41%;"></i></div><span>41</span>
+              </div>
+              <div class="skill-row"><span>Distributed Consensus</span>
+                <div class="meter meter--amber"><i style="width: 22%;"></i></div><span>22</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Hoạt động gần đây</h3>
+            </div>
+            <div class="feed">
+              <div class="feed__item">
+                <div class="feed__dot" style="color: var(--ok);">✓</div>
+                <div class="feed__body"><b>Nộp giải pháp</b>
+                  <div class="faint" style="font-size: 12px; margin-top: 2px;">Web Crawler · điểm 86</div>
+                </div><span class="feed__time">2h</span>
+              </div>
+              <div class="feed__item">
+                <div class="feed__dot" style="color: var(--info);">i</div>
+                <div class="feed__body"><b>Nhận review</b>
+                  <div class="faint" style="font-size: 12px; margin-top: 2px;">URL Shortener · 3 góp ý</div>
+                </div><span class="feed__time">5h</span>
+              </div>
+              <div class="feed__item">
+                <div class="feed__dot" style="color: var(--accent-strong);">+</div>
+                <div class="feed__body"><b>Mở bài mới</b>
+                  <div class="faint" style="font-size: 12px; margin-top: 2px;">News Feed (Middle)</div>
+                </div><span class="feed__time">1d</span>
+              </div>
+              <div class="feed__item">
+                <div class="feed__dot" style="color: var(--warn);">★</div>
+                <div class="feed__body"><b>Streak +1</b>
+                  <div class="faint" style="font-size: 12px; margin-top: 2px;">12 ngày liên tục</div>
+                </div><span class="feed__time">2d</span>
+              </div>
+              <div class="feed__item">
+                <div class="feed__dot" style="color: var(--ok);">✓</div>
+                <div class="feed__body"><b>Hoàn thành</b>
+                  <div class="faint" style="font-size: 12px; margin-top: 2px;">Notification System</div>
+                </div><span class="feed__time">3d</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3 class="card__title">Xếp hạng tuần</h3><span class="kicker">vietnam</span>
+            </div>
+            <div class="col" style="gap: 8px;">
+              <div class="row"
+                style="justify-content: space-between; padding: 6px 0px; border-bottom: 1px dashed var(--line-soft); color: var(--fg-muted);">
+                <div class="row" style="gap: 10px;"><span class="mono"
+                    style="color: var(--fg-faint); width: 28px;">#1</span><span style="font-weight: 400;">Linh
+                    Trần</span></div><span class="mono" style="color: var(--fg-muted);">1280 XP</span>
+              </div>
+              <div class="row"
+                style="justify-content: space-between; padding: 6px 0px; border-bottom: 1px dashed var(--line-soft); color: var(--fg-muted);">
+                <div class="row" style="gap: 10px;"><span class="mono"
+                    style="color: var(--fg-faint); width: 28px;">#2</span><span style="font-weight: 400;">Đức
+                    Phạm</span></div><span class="mono" style="color: var(--fg-muted);">1102 XP</span>
+              </div>
+              <div class="row"
+                style="justify-content: space-between; padding: 6px 0px; border-bottom: 1px dashed var(--line-soft); color: var(--fg-muted);">
+                <div class="row" style="gap: 10px;"><span class="mono"
+                    style="color: var(--fg-faint); width: 28px;">#3</span><span style="font-weight: 400;">Mai
+                    Nguyễn</span></div><span class="mono" style="color: var(--fg-muted);">980 XP</span>
+              </div>
+              <div class="row"
+                style="justify-content: space-between; padding: 6px 0px; border-bottom: 1px dashed var(--line-soft); color: var(--fg);">
+                <div class="row" style="gap: 10px;"><span class="mono"
+                    style="color: var(--fg-faint); width: 28px;">#138</span><span style="font-weight: 600;">An Nguyễn
+                    (bạn)</span></div><span class="mono" style="color: var(--accent-strong);">642 XP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="static-nav.js"></script>
+</body>
+
+</html>

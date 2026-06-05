@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solution Editor · System Design Interview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Editor section switching */
+    [data-section] { display: none; }
+    [data-section].active { display: block; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <nav class="topnav">
+    <a class="topnav__brand" href="dashboard.html" style="color: inherit; padding: 0px;"><span class="logo"></span><span>SysDesign</span><small>v1.0</small></a>
+    <div class="topnav__links">
+      <a href="dashboard.html" class="topnav__link">Dashboard</a>
+      <a href="challenges.html" class="topnav__link">Challenges</a>
+      <a href="editor.html" class="topnav__link active">Solution</a>
+      <a href="library.html" class="topnav__link">Library</a>
+      <a href="profile.html" class="topnav__link">Profile</a>
+    </div>
+    <div class="topnav__spacer"></div>
+    <div class="topnav__right">
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg><input placeholder="Tìm challenge, giải pháp, khái niệm..."><kbd>⌘K</kbd></div>
+      <button class="btn btn--icon btn--ghost" title="Notifications"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2H4.5zM10 20a2 2 0 1 0 4 0"></path></svg></button>
+      <a href="profile.html" class="avatar" title="An Nguyen">AN</a>
+    </div>
+  </nav>
+
+  <div data-screen-label="05 Solution Editor">
+    <div class="topnav" style="position: static; border-top: 1px solid var(--line-soft); padding: 8px 24px;">
+      <a class="btn btn--ghost btn--sm" href="challenge.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><path d="M9 6l6 6-6 6"></path></svg> Đề bài</a>
+      <div style="border-left: 1px solid var(--line); height: 22px;"></div>
+      <div>
+        <div class="row" style="gap: 8px;"><strong style="font-size: 14px;">Rút Gọn URL</strong><span class="level level--junior">Junior</span><span class="badge badge--green badge--dot">Đã lưu 2s trước</span></div>
+        <div class="faint" style="font-size: 11.5px; margin-top: 1px; font-family: var(--font-mono);">solutions/url-shortener · v3 (draft)</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="row" style="gap: 6px;">
+        <button class="btn btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg> Xem trước</button>
+        <button class="btn btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"></path></svg> Xuất</button>
+        <button class="btn btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.5 10.5l7-3M8.5 13.5l7 3"></path></svg> Chia sẻ</button>
+        <button class="btn btn--primary btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg> Nộp giải pháp</button>
+      </div>
+    </div>
+
+    <div class="editor">
+      <aside class="editor__nav">
+        <div class="editor__navhead">Requirements</div>
+        <div class="editor__navgrp">
+          <button class="editor__navitem done" data-target="fr"><span class="step">✓</span><span>Functional Reqs</span><span class="nav-status"></span></button>
+          <button class="editor__navitem done" data-target="nfr"><span class="step">✓</span><span>Non-Functional Reqs</span><span class="nav-status"></span></button>
+          <button class="editor__navitem done" data-target="sr"><span class="step">✓</span><span>Capacity / SRs</span><span class="nav-status"></span></button>
+        </div>
+        <div class="editor__navhead">Architecture</div>
+        <div class="editor__navgrp">
+          <button class="editor__navitem active" data-target="hld"><span class="step">4</span><span>High-Level Design</span><span class="nav-status">···</span></button>
+          <button class="editor__navitem" data-target="api"><span class="step">5</span><span>API Design</span><span class="nav-status"></span></button>
+          <button class="editor__navitem" data-target="db"><span class="step">6</span><span>Database Schema</span><span class="nav-status"></span></button>
+          <button class="editor__navitem" data-target="flow"><span class="step">7</span><span>Data Flow</span><span class="nav-status"></span></button>
+        </div>
+        <div class="editor__navhead">Detail</div>
+        <div class="editor__navgrp">
+          <button class="editor__navitem" data-target="lld"><span class="step">8</span><span>Low-Level Design</span><span class="nav-status"></span></button>
+        </div>
+        <div class="editor__navhead">Quality</div>
+        <div class="editor__navgrp">
+          <button class="editor__navitem" data-target="scale"><span class="step">9</span><span>Scalability</span><span class="nav-status"></span></button>
+          <button class="editor__navitem" data-target="perf"><span class="step">10</span><span>Performance</span><span class="nav-status"></span></button>
+          <button class="editor__navitem" data-target="sec"><span class="step">11</span><span>Security</span><span class="nav-status"></span></button>
+          <button class="editor__navitem" data-target="err"><span class="step">12</span><span>Error &amp; Monitoring</span><span class="nav-status"></span></button>
+        </div>
+        <div class="editor__navhead">Closing</div>
+        <div class="editor__navgrp">
+          <button class="editor__navitem" data-target="tradeoffs"><span class="step">13</span><span>Trade-offs</span><span class="nav-status"></span></button>
+        </div>
+        <div style="padding: 16px 10px 0px; border-top: 1px solid var(--line-soft); margin-top: 16px;">
+          <div class="row" style="justify-content: space-between; font-size: 12px; color: var(--fg-muted);"><span>Hoàn thành</span><span class="mono">3 / 13</span></div>
+          <div class="meter" style="margin-top: 6px;"><i style="width: 23%;"></i></div>
+        </div>
+      </aside>
+
+      <main class="editor__main">
+        <div class="editor__head">
+          <div>
+            <div class="kicker" id="ed-kicker">SECTION 4 / 13</div>
+            <h2 class="editor__title" id="ed-title">High-Level Design</h2>
+            <p class="editor__sub" id="ed-sub">Vẽ kiến trúc tổng thể. Mỗi component, mỗi mũi tên đều phải có lý do.</p>
+          </div>
+          <div class="row" style="gap: 6px;">
+            <button class="btn btn--sm" id="ed-prev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><path d="M9 6l6 6-6 6"></path></svg> Trước</button>
+            <button class="btn btn--sm btn--primary" id="ed-next">Tiếp <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+          </div>
+        </div>
+
+        <!-- FR Section -->
+        <section data-section="fr">
+          <div class="row" style="justify-content: space-between; margin-bottom: 10px;"><h4 class="card__title">Yêu cầu chức năng</h4><button class="btn btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"></path></svg> Đề xuất từ AI</button></div>
+          <div class="item-list">
+            <div class="item-row"><span class="handle">⋮⋮</span><div class="body"><strong>FR-01 — Tạo mã ngắn</strong><small>Người dùng nhập URL dài, hệ thống trả về mã 7 ký tự duy nhất.</small></div><div class="actions"><button class="btn btn--icon btn--ghost btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"></path></svg></button><button class="btn btn--icon btn--ghost btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div>
+            <div class="item-row"><span class="handle">⋮⋮</span><div class="body"><strong>FR-02 — Chuyển hướng</strong><small>Khi truy cập mã ngắn, hệ thống redirect 301/302 về URL gốc.</small></div><div class="actions"><button class="btn btn--icon btn--ghost btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"></path></svg></button><button class="btn btn--icon btn--ghost btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div>
+            <div class="item-row"><span class="handle">⋮⋮</span><div class="body"><strong>FR-03 — Tuỳ chỉnh alias</strong><small>Cho phép người dùng đặt alias tự chọn (nếu chưa tồn tại).</small></div><div class="actions"><button class="btn btn--icon btn--ghost btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"></path></svg></button><button class="btn btn--icon btn--ghost btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div>
+            <div class="item-row"><span class="handle">⋮⋮</span><div class="body"><strong>FR-04 — Hạn sử dụng</strong><small>Người dùng có thể đặt thời hạn cho mã ngắn.</small></div><div class="actions"><button class="btn btn--icon btn--ghost btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"></path></svg></button><button class="btn btn--icon btn--ghost btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div>
+            <div class="item-row"><span class="handle">⋮⋮</span><div class="body"><strong>FR-05 — Phân tích click</strong><small>Đếm số lượt click, thiết bị, vị trí, referrer.</small></div><div class="actions"><button class="btn btn--icon btn--ghost btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"></path></svg></button><button class="btn btn--icon btn--ghost btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div>
+          </div>
+          <div class="add-row"><input class="input" placeholder="Thêm yêu cầu chức năng..."><button class="btn btn--primary"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg> Thêm</button></div>
+        </section>
+
+        <!-- NFR Section -->
+        <section data-section="nfr">
+          <div class="row" style="justify-content: space-between; margin-bottom: 10px;"><h4 class="card__title">Yêu cầu phi chức năng</h4><button class="btn btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"></path></svg> Đề xuất từ AI</button></div>
+          <div class="item-list">
+            <div class="item-row"><span class="handle">⋮⋮</span><div class="body"><strong>NFR-01 — Độ trễ</strong><small>Redirect p99 &lt; 50ms.</small></div><div class="actions"><span class="badge badge--blue">p99 &lt; 50ms</span></div></div>
+            <div class="item-row"><span class="handle">⋮⋮</span><div class="body"><strong>NFR-02 — Khả dụng</strong><small>99.99% uptime — tối đa 52 phút downtime/năm.</small></div><div class="actions"><span class="badge badge--blue">99.99%</span></div></div>
+            <div class="item-row"><span class="handle">⋮⋮</span><div class="body"><strong>NFR-03 — Mở rộng</strong><small>100M URL mới/ngày, 10B click/tháng.</small></div><div class="actions"><span class="badge badge--blue">100M/day</span></div></div>
+            <div class="item-row"><span class="handle">⋮⋮</span><div class="body"><strong>NFR-04 — Bảo mật</strong><small>Chống abuse: chặn URL độc, rate limit IP.</small></div><div class="actions"><span class="badge badge--blue">Rate-limited</span></div></div>
+          </div>
+          <div class="add-row"><input class="input" placeholder="Thêm yêu cầu phi chức năng..."><button class="btn btn--primary"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg> Thêm</button></div>
+        </section>
+
+        <!-- SR / Capacity -->
+        <section data-section="sr">
+          <div class="row" style="gap: 12px; margin-bottom: 14px; flex-wrap: wrap;">
+            <div class="stat" style="flex: 1 1 180px;"><div class="stat__kicker">DAU</div><div class="stat__value" style="font-size: 22px; font-family: var(--font-mono);">10M</div></div>
+            <div class="stat" style="flex: 1 1 180px;"><div class="stat__kicker">Read : Write</div><div class="stat__value" style="font-size: 22px; font-family: var(--font-mono);">100 : 1</div></div>
+            <div class="stat" style="flex: 1 1 180px;"><div class="stat__kicker">Storage / năm</div><div class="stat__value" style="font-size: 22px; font-family: var(--font-mono);">~36 TB</div></div>
+            <div class="stat" style="flex: 1 1 180px;"><div class="stat__kicker">Bandwidth peak</div><div class="stat__value" style="font-size: 22px; font-family: var(--font-mono);">~5 Gbps</div></div>
+            <div class="stat" style="flex: 1 1 180px;"><div class="stat__kicker">Cache hit target</div><div class="stat__value" style="font-size: 22px; font-family: var(--font-mono);">≥ 95%</div></div>
+          </div>
+          <h4 class="card__title" style="margin: 20px 0 10px;">Tính toán dung lượng</h4>
+          <div class="codeblock"><span class="c"># Storage</span>
+<span class="p">records_per_year</span> = 100_000_000 × 365 = <span class="n">36_500_000_000</span>
+<span class="p">bytes_per_record</span> = <span class="n">500</span>            <span class="c"># url + meta + ttl</span>
+<span class="p">storage</span> ≈ 36.5B × 500B = <span class="n">18.25 TB</span>     <span class="c"># × 3 replicas → ~55 TB</span>
+
+<span class="c"># Cache</span>
+<span class="p">hot_set</span> ≈ <span class="n">20%</span> active in 24h × avg 500B = <span class="n">~2 GB</span> per shard
+
+<span class="c"># QPS</span>
+<span class="p">read_qps</span>  = (100M × 100) / 86400 ≈ <span class="n">115K</span>
+<span class="p">write_qps</span> = 100M / 86400          ≈ <span class="n">1.2K</span></div>
+        </section>
+
+        <!-- HLD (active by default) -->
+        <section data-section="hld" class="active">
+          <div class="row" style="justify-content: space-between; margin-bottom: 10px;"><h4 class="card__title">High-Level Architecture</h4><div class="row" style="gap: 6px;"><button class="btn btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"></path></svg> PNG</button><button class="btn btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4M14 4l-4 16"></path></svg> Mermaid</button></div></div>
+          <div class="canvas-wrap">
+            <div class="canvas-grid"></div>
+            <div class="canvas-toolbar">
+              <button class="active" title="Chọn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path></svg></button>
+              <button title="Khối"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect></svg></button>
+              <button title="Mũi tên"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button>
+              <button title="Text"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4M14 4l-4 16"></path></svg></button>
+            </div>
+            <div class="canvas-side">
+              <h4>Stencil</h4>
+              <div class="shape-grid"><div class="shape-tile">▭</div><div class="shape-tile">◇</div><div class="shape-tile">⬭</div><div class="shape-tile">⌬</div><div class="shape-tile">⎔</div><div class="shape-tile">⌭</div></div>
+              <h4 style="margin-top: 12px;">Templates</h4>
+              <div class="col" style="gap: 4px; font-size: 11.5px; color: var(--fg-muted);"><span>· Microservices base</span><span>· Event-driven</span><span>· CQRS + Read replicas</span><span>· CDN + Origin</span></div>
+            </div>
+            <svg style="position: absolute; inset: 0px; width: 100%; height: 100%; pointer-events: none;">
+              <defs>
+                <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="oklch(0.70 0.165 250)"></path></marker>
+                <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="oklch(0.45 0.012 255)"></path></marker>
+              </defs>
+              <path d="M150,180 L260,180" class="svg-arrow svg-arrow-active" marker-end="url(#arr)"></path>
+              <path d="M380,180 L490,180" class="svg-arrow svg-arrow-active" marker-end="url(#arr)"></path>
+              <path d="M610,180 L720,180" class="svg-arrow svg-arrow-active" marker-end="url(#arr)"></path>
+              <path d="M555,210 Q555,260 405,260 L405,300" class="svg-arrow" marker-end="url(#arr2)"></path>
+              <path d="M780,210 L780,300" class="svg-arrow" marker-end="url(#arr2)"></path>
+              <text x="200" y="170" class="svg-label">HTTPS</text>
+              <text x="430" y="170" class="svg-label">REST</text>
+              <text x="650" y="170" class="svg-label">gRPC</text>
+            </svg>
+            <div class="node node--client" style="top: 165px; left: 70px;"><span class="glyph">U</span><div><b>Client</b><small>Browser / SDK</small></div></div>
+            <div class="node selected" style="top: 165px; left: 270px;"><span class="glyph">GW</span><div><b>API Gateway</b><small>TLS · auth · rate-limit</small></div></div>
+            <div class="node" style="top: 165px; left: 500px;"><span class="glyph">SVC</span><div><b>Shorten Service</b><small>stateless · 8 pods</small></div></div>
+            <div class="node node--cache" style="top: 165px; left: 730px;"><span class="glyph">$</span><div><b>Redis Cluster</b><small>3 shards · LRU</small></div></div>
+            <div class="node node--db" style="top: 310px; left: 340px;"><span class="glyph">DB</span><div><b>Postgres Primary</b><small>writes · sharded by id</small></div></div>
+            <div class="node node--db" style="top: 310px; left: 720px;"><span class="glyph">DB</span><div><b>Postgres Replicas</b><small>×3 · read</small></div></div>
+            <div class="node node--queue" style="top: 410px; left: 500px;"><span class="glyph">Q</span><div><b>Kafka — analytics</b><small>click events</small></div></div>
+          </div>
+          <div class="row" style="margin-top: 14px; gap: 10px; justify-content: space-between;">
+            <div class="row" style="gap: 8px; font-size: 12px; color: var(--fg-muted);"><span><i style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--accent); margin-right: 6px;"></i>synchronous</span><span><i style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--line-strong); margin-right: 6px;"></i>async / write-through</span></div>
+            <div class="faint" style="font-size: 12px;">7 thành phần · 6 cạnh · 2 ranh giới tin cậy</div>
+          </div>
+          <h4 class="card__title" style="margin: 24px 0px 8px;">Ghi chú thiết kế</h4>
+          <textarea class="textarea" rows="6">- Đặt API Gateway tách biệt để cô lập rate-limit và auth khỏi business logic.
+- Redis làm read-through cache; TTL 24h cho key nóng để giữ hit rate ≥ 95%.
+- Postgres sharded theo prefix base62 — phân bố đều, dễ rehash khi mở rộng.
+- Mọi click sẽ enqueue vào Kafka để pipeline phân tích bất đồng bộ.</textarea>
+        </section>
+
+        <!-- API Design -->
+        <section data-section="api">
+          <div class="row" style="justify-content: space-between; margin-bottom: 14px;"><h4 class="card__title">REST endpoints</h4><div class="row" style="gap: 6px;"><button class="btn btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4M14 4l-4 16"></path></svg> Xuất OpenAPI</button><button class="btn btn--primary btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg> Thêm endpoint</button></div></div>
+          <div class="col" style="gap: 8px;">
+            <div class="api-row"><span class="api-method m-post">POST</span><div><span class="api-path">/api/v1/urls</span><small>Tạo mã ngắn từ URL dài</small></div><span class="badge mono">201 Created</span></div>
+            <div class="api-row"><span class="api-method m-get">GET</span><div><span class="api-path">/r<span class="var">/{code}</span></span><small>Redirect 301 về URL gốc</small></div><span class="badge mono">301 Moved</span></div>
+            <div class="api-row"><span class="api-method m-get">GET</span><div><span class="api-path">/api/v1/urls<span class="var">/{code}</span></span><small>Lấy thông tin URL &amp; thống kê</small></div><span class="badge mono">200 OK</span></div>
+            <div class="api-row"><span class="api-method m-put">PUT</span><div><span class="api-path">/api/v1/urls<span class="var">/{code}</span></span><small>Cập nhật alias hoặc TTL</small></div><span class="badge mono">200 OK</span></div>
+            <div class="api-row"><span class="api-method m-delete">DELETE</span><div><span class="api-path">/api/v1/urls<span class="var">/{code}</span></span><small>Vô hiệu hoá mã ngắn</small></div><span class="badge mono">204 No Content</span></div>
+            <div class="api-row"><span class="api-method m-get">GET</span><div><span class="api-path">/api/v1/urls<span class="var">/{code}</span>/clicks</span><small>Thống kê click theo thời gian</small></div><span class="badge mono">200 OK</span></div>
+          </div>
+          <h4 class="card__title" style="margin: 26px 0px 10px;">Schema request — POST /urls</h4>
+          <div class="codeblock"><span class="k">POST</span> /api/v1/urls
+<span class="k">Content-Type</span>: <span class="s">application/json</span>
+<span class="k">Authorization</span>: <span class="s">Bearer &lt;jwt&gt;</span>
+
+{
+  <span class="p">"url"</span>: <span class="s">"https://example.com/very/long/path?utm=x"</span>,
+  <span class="p">"alias"</span>: <span class="s">"my-link"</span>,       <span class="c">// optional, 4-20 chars</span>
+  <span class="p">"ttl_days"</span>: <span class="n">90</span>             <span class="c">// optional, default 365</span>
+}
+
+<span class="c">// 201 Created</span>
+{
+  <span class="p">"code"</span>: <span class="s">"aZ8kQp1"</span>,
+  <span class="p">"short_url"</span>: <span class="s">"https://sd.link/aZ8kQp1"</span>,
+  <span class="p">"expires_at"</span>: <span class="s">"2026-08-13T00:00:00Z"</span>
+}</div>
+        </section>
+
+        <!-- DB Schema -->
+        <section data-section="db">
+          <div class="row" style="justify-content: space-between; margin-bottom: 14px;"><h4 class="card__title">Database Schema</h4><div class="row" style="gap: 6px;"><span class="badge badge--blue">PostgreSQL · sharded</span><button class="btn btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4M14 4l-4 16"></path></svg> Xuất SQL</button></div></div>
+          <div class="schema-grid">
+            <div class="schema-table"><h5>urls</h5><ul><li class="pk"><span class="name">code</span><span class="type">varchar(7) PK</span></li><li><span class="name">long_url</span><span class="type">text</span></li><li class="fk"><span class="name">user_id</span><span class="type">uuid</span></li><li><span class="name">expires_at</span><span class="type">timestamptz</span></li><li><span class="name">created_at</span><span class="type">timestamptz</span></li><li><span class="name">is_active</span><span class="type">boolean</span></li></ul></div>
+            <div class="schema-table"><h5>users</h5><ul><li class="pk"><span class="name">id</span><span class="type">uuid PK</span></li><li><span class="name">email</span><span class="type">citext UNQ</span></li><li><span class="name">plan</span><span class="type">enum</span></li><li><span class="name">quota_per_day</span><span class="type">int</span></li><li><span class="name">created_at</span><span class="type">timestamptz</span></li></ul></div>
+            <div class="schema-table"><h5>click_events</h5><ul><li class="pk"><span class="name">id</span><span class="type">bigserial PK</span></li><li class="fk"><span class="name">code</span><span class="type">varchar(7)</span></li><li><span class="name">ts</span><span class="type">timestamptz</span></li><li><span class="name">country</span><span class="type">char(2)</span></li><li><span class="name">ua_hash</span><span class="type">bigint</span></li><li><span class="name">referrer</span><span class="type">text</span></li></ul></div>
+            <div class="schema-table"><h5>rate_limit (Redis)</h5><ul><li><span class="name">key</span><span class="type">user:{id}:wd</span></li><li><span class="name">value</span><span class="type">int (counter)</span></li><li><span class="name">ttl</span><span class="type">86400s</span></li></ul></div>
+          </div>
+          <h4 class="card__title" style="margin: 24px 0px 8px;">Index strategy</h4>
+          <div class="codeblock"><span class="k">CREATE INDEX</span> idx_urls_user_active <span class="k">ON</span> urls(user_id) <span class="k">WHERE</span> is_active;
+<span class="k">CREATE INDEX</span> idx_urls_expires    <span class="k">ON</span> urls(expires_at) <span class="k">WHERE</span> is_active;
+<span class="k">CREATE INDEX</span> idx_clicks_code_ts  <span class="k">ON</span> click_events(code, ts <span class="k">DESC</span>); <span class="c">-- composite</span>
+
+<span class="c">-- partitioning: click_events by ts (monthly), urls by hash(code)</span></div>
+        </section>
+
+        <!-- Data Flow -->
+        <section data-section="flow">
+          <div class="row" style="justify-content: space-between; margin-bottom: 14px;"><h4 class="card__title">Data Flow — đường đi của một click</h4><button class="btn btn--sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"></path></svg> Animate</button></div>
+          <div class="card" style="padding: 0px; overflow: hidden;">
+            <svg viewBox="0 0 900 420" style="width: 100%; display: block;">
+              <defs><marker id="arrf" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="oklch(0.70 0.165 250)"></path></marker></defs>
+              <g><rect x="30" y="20" width="100" height="32" rx="6" fill="oklch(0.22 0.008 255)" stroke="oklch(0.30 0.010 255)"></rect><text x="80" y="40" text-anchor="middle" fill="oklch(0.96 0.004 255)" font-size="12">Client</text><line x1="80" y1="52" x2="80" y2="390" stroke="oklch(0.27 0.010 255)" stroke-dasharray="4,4"></line></g>
+              <g><rect x="170" y="20" width="100" height="32" rx="6" fill="oklch(0.22 0.008 255)" stroke="oklch(0.30 0.010 255)"></rect><text x="220" y="40" text-anchor="middle" fill="oklch(0.96 0.004 255)" font-size="12">CDN</text><line x1="220" y1="52" x2="220" y2="390" stroke="oklch(0.27 0.010 255)" stroke-dasharray="4,4"></line></g>
+              <g><rect x="310" y="20" width="100" height="32" rx="6" fill="oklch(0.22 0.008 255)" stroke="oklch(0.30 0.010 255)"></rect><text x="360" y="40" text-anchor="middle" fill="oklch(0.96 0.004 255)" font-size="12">Gateway</text><line x1="360" y1="52" x2="360" y2="390" stroke="oklch(0.27 0.010 255)" stroke-dasharray="4,4"></line></g>
+              <g><rect x="450" y="20" width="100" height="32" rx="6" fill="oklch(0.22 0.008 255)" stroke="oklch(0.30 0.010 255)"></rect><text x="500" y="40" text-anchor="middle" fill="oklch(0.96 0.004 255)" font-size="12">Service</text><line x1="500" y1="52" x2="500" y2="390" stroke="oklch(0.27 0.010 255)" stroke-dasharray="4,4"></line></g>
+              <g><rect x="590" y="20" width="100" height="32" rx="6" fill="oklch(0.22 0.008 255)" stroke="oklch(0.30 0.010 255)"></rect><text x="640" y="40" text-anchor="middle" fill="oklch(0.96 0.004 255)" font-size="12">Cache</text><line x1="640" y1="52" x2="640" y2="390" stroke="oklch(0.27 0.010 255)" stroke-dasharray="4,4"></line></g>
+              <g><rect x="730" y="20" width="100" height="32" rx="6" fill="oklch(0.22 0.008 255)" stroke="oklch(0.30 0.010 255)"></rect><text x="780" y="40" text-anchor="middle" fill="oklch(0.96 0.004 255)" font-size="12">DB</text><line x1="780" y1="52" x2="780" y2="390" stroke="oklch(0.27 0.010 255)" stroke-dasharray="4,4"></line></g>
+              <line x1="80" y1="90" x2="214" y2="90" stroke="oklch(0.70 0.165 250)" stroke-width="1.5" marker-end="url(#arrf)"></line><text x="147" y="84" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="oklch(0.72 0.010 255)">GET /r/abc1234</text>
+              <line x1="220" y1="130" x2="354" y2="130" stroke="oklch(0.70 0.165 250)" stroke-width="1.5" marker-end="url(#arrf)"></line><text x="287" y="124" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="oklch(0.72 0.010 255)">forward (miss CDN)</text>
+              <line x1="360" y1="170" x2="494" y2="170" stroke="oklch(0.70 0.165 250)" stroke-width="1.5" marker-end="url(#arrf)"></line><text x="427" y="164" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="oklch(0.72 0.010 255)">validate + rate-limit</text>
+              <line x1="500" y1="210" x2="634" y2="210" stroke="oklch(0.70 0.165 250)" stroke-width="1.5" marker-end="url(#arrf)"></line><text x="567" y="204" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="oklch(0.72 0.010 255)">GET code:abc1234</text>
+              <line x1="640" y1="240" x2="506" y2="240" stroke="oklch(0.70 0.165 250)" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arrf)"></line><text x="573" y="234" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="oklch(0.72 0.010 255)">[MISS]</text>
+              <line x1="500" y1="280" x2="774" y2="280" stroke="oklch(0.70 0.165 250)" stroke-width="1.5" marker-end="url(#arrf)"></line><text x="637" y="274" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="oklch(0.72 0.010 255)">SELECT long_url</text>
+              <line x1="780" y1="320" x2="506" y2="320" stroke="oklch(0.70 0.165 250)" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arrf)"></line><text x="643" y="314" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="oklch(0.72 0.010 255)">row</text>
+              <line x1="500" y1="360" x2="86" y2="360" stroke="oklch(0.70 0.165 250)" stroke-width="1.5" marker-end="url(#arrf)"></line><text x="293" y="354" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="oklch(0.72 0.010 255)">301 + Location</text>
+            </svg>
+          </div>
+          <p class="muted" style="font-size: 13px; margin-top: 12px; line-height: 1.6;">Đường đi tiêu chuẩn cho redirect: <b style="color: var(--fg);">1 RTT TLS</b>, <b style="color: var(--fg);">cache lookup</b>, fallback DB chỉ khi miss. Khi miss xảy ra, ghi lại vào cache với TTL 1 giờ để tránh thundering herd.</p>
+        </section>
+
+        <!-- Placeholder sections -->
+        <section data-section="lld"><div class="card" style="padding: 40px; text-align: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="muted"><path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"></path></svg><h3 style="margin: 12px 0 4px; font-size: 15px;">Mục này chưa được hoàn thành</h3><p class="muted" style="font-size: 13px; margin-bottom: 18px;">Bắt đầu viết nội dung cho <code class="mono">LLD</code> — bạn có thể yêu cầu AI gợi ý khung sườn.</p><button class="btn btn--primary"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"></path></svg> Tạo dàn ý bằng AI</button></div></section>
+        <section data-section="scale"><div class="card" style="padding: 40px; text-align: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="muted"><path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"></path></svg><h3 style="margin: 12px 0 4px; font-size: 15px;">Mục này chưa được hoàn thành</h3><p class="muted" style="font-size: 13px; margin-bottom: 18px;">Bắt đầu viết nội dung cho <code class="mono">SCALABILITY</code> — bạn có thể yêu cầu AI gợi ý khung sườn.</p><button class="btn btn--primary"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"></path></svg> Tạo dàn ý bằng AI</button></div></section>
+        <section data-section="perf"><div class="card" style="padding: 40px; text-align: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="muted"><path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"></path></svg><h3 style="margin: 12px 0 4px; font-size: 15px;">Mục này chưa được hoàn thành</h3><p class="muted" style="font-size: 13px; margin-bottom: 18px;">Bắt đầu viết nội dung cho <code class="mono">PERFORMANCE</code> — bạn có thể yêu cầu AI gợi ý khung sườn.</p><button class="btn btn--primary"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"></path></svg> Tạo dàn ý bằng AI</button></div></section>
+        <section data-section="sec"><div class="card" style="padding: 40px; text-align: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="muted"><path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"></path></svg><h3 style="margin: 12px 0 4px; font-size: 15px;">Mục này chưa được hoàn thành</h3><p class="muted" style="font-size: 13px; margin-bottom: 18px;">Bắt đầu viết nội dung cho <code class="mono">SECURITY</code> — bạn có thể yêu cầu AI gợi ý khung sườn.</p><button class="btn btn--primary"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"></path></svg> Tạo dàn ý bằng AI</button></div></section>
+        <section data-section="err"><div class="card" style="padding: 40px; text-align: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="muted"><path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"></path></svg><h3 style="margin: 12px 0 4px; font-size: 15px;">Mục này chưa được hoàn thành</h3><p class="muted" style="font-size: 13px; margin-bottom: 18px;">Bắt đầu viết nội dung cho <code class="mono">ERR &amp; MONITORING</code> — bạn có thể yêu cầu AI gợi ý khung sườn.</p><button class="btn btn--primary"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"></path></svg> Tạo dàn ý bằng AI</button></div></section>
+        <section data-section="tradeoffs"><div class="card" style="padding: 40px; text-align: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="muted"><path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"></path></svg><h3 style="margin: 12px 0 4px; font-size: 15px;">Mục này chưa được hoàn thành</h3><p class="muted" style="font-size: 13px; margin-bottom: 18px;">Bắt đầu viết nội dung cho <code class="mono">TRADE-OFFS</code> — bạn có thể yêu cầu AI gợi ý khung sườn.</p><button class="btn btn--primary"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"></path></svg> Tạo dàn ý bằng AI</button></div></section>
+      </main>
+
+      <aside class="editor__rail">
+        <div class="kicker" style="margin-bottom: 10px;">TRỢ LÝ AI</div>
+        <div class="tip"><b>Gợi ý cho mục HLD:</b><br>Hãy vẽ ít nhất 4 thành phần: <b>API Gateway, Service tầng app, Cache, DB</b>. Sau đó chú thích cụ thể <b>protocol</b> và <b>chiều mũi tên</b> (đồng bộ / bất đồng bộ).</div>
+        <div style="margin-top: 16px;">
+          <h4 class="kicker" style="margin: 0px 0px 8px;">CHECKLIST</h4>
+          <div class="col" style="gap: 6px;">
+            <label class="row" style="gap: 8px; font-size: 12.5px; color: var(--fg);"><input type="checkbox" checked style="accent-color: var(--accent);"><span style="text-decoration: line-through;">Có Load Balancer phía trước</span></label>
+            <label class="row" style="gap: 8px; font-size: 12.5px; color: var(--fg);"><input type="checkbox" checked style="accent-color: var(--accent);"><span style="text-decoration: line-through;">Tách Read replica &amp; Write primary</span></label>
+            <label class="row" style="gap: 8px; font-size: 12.5px; color: var(--fg-muted);"><input type="checkbox" style="accent-color: var(--accent);"><span>Cache lớp redirect</span></label>
+            <label class="row" style="gap: 8px; font-size: 12.5px; color: var(--fg-muted);"><input type="checkbox" style="accent-color: var(--accent);"><span>Chiến lược ID generation</span></label>
+            <label class="row" style="gap: 8px; font-size: 12.5px; color: var(--fg-muted);"><input type="checkbox" style="accent-color: var(--accent);"><span>Plan cho hot keys</span></label>
+          </div>
+        </div>
+        <div style="margin-top: 18px;">
+          <h4 class="kicker" style="margin: 0px 0px 8px;">TIÊU CHÍ CHẤM</h4>
+          <div class="col" style="gap: 8px; font-size: 12.5px;">
+            <div class="row" style="justify-content: space-between;"><span class="muted">Đầy đủ thành phần</span><b>4/5</b></div>
+            <div class="meter meter--thin"><i style="width: 80%;"></i></div>
+            <div class="row" style="justify-content: space-between;"><span class="muted">Trade-offs rõ ràng</span><b>2/4</b></div>
+            <div class="meter meter--thin meter--amber"><i style="width: 50%;"></i></div>
+            <div class="row" style="justify-content: space-between;"><span class="muted">Số liệu cụ thể</span><b>3/3</b></div>
+            <div class="meter meter--thin meter--green"><i style="width: 100%;"></i></div>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--sm" style="width: 100%; justify-content: center; margin-top: 18px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"></path></svg> Hỏi AI về phần này</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script src="static-nav.js"></script>
+<script>
+// Editor section switcher
+(function () {
+  const META = {
+    fr:   { idx: 1,  title: 'Functional Requirements', sub: 'Hệ thống PHẢI làm được gì? Liệt kê tính năng người dùng có thể thực hiện.' },
+    nfr:  { idx: 2,  title: 'Non-Functional Requirements', sub: 'Hệ thống PHẢI tốt đến mức nào? Latency, availability, durability, security.' },
+    sr:   { idx: 3,  title: 'Capacity / SRs', sub: 'Ước tính dung lượng: DAU, throughput, storage, bandwidth.' },
+    hld:  { idx: 4,  title: 'High-Level Design', sub: 'Vẽ kiến trúc tổng thể. Mỗi component, mỗi mũi tên đều phải có lý do.' },
+    api:  { idx: 5,  title: 'API Design', sub: 'Endpoint nào? HTTP method, request/response shape, mã trạng thái.' },
+    db:   { idx: 6,  title: 'Database Schema', sub: 'Bảng, quan hệ, index. Chọn SQL hay NoSQL — vì sao?' },
+    flow: { idx: 7,  title: 'Data Flow', sub: 'Dòng dữ liệu: từ click người dùng đến khi nhận response.' },
+    lld:  { idx: 8,  title: 'Low-Level Design', sub: 'Đi sâu vào logic từng service: cấu trúc dữ liệu, thuật toán.' },
+    scale:{ idx: 9,  title: 'Scalability', sub: 'Khi tải tăng 10×, 100× — thay đổi ở đâu?' },
+    perf: { idx: 10, title: 'Performance', sub: 'CDN, MQ, async — kỹ thuật tối ưu.' },
+    sec:  { idx: 11, title: 'Security', sub: 'AuthN, AuthZ, mã hoá, rate limit, abuse.' },
+    err:  { idx: 12, title: 'Error & Monitoring', sub: 'Retry, circuit breaker, logging, metrics, alerts.' },
+    tradeoffs: { idx: 13, title: 'Trade-offs', sub: 'Bạn đã đánh đổi gì? Tại sao không chọn phương án khác?' },
+  };
+  const ORDER = ['fr','nfr','sr','hld','api','db','flow','lld','scale','perf','sec','err','tradeoffs'];
+
+  const navItems = document.querySelectorAll('.editor__navitem');
+  const sections = document.querySelectorAll('[data-section]');
+  const kickerEl = document.getElementById('ed-kicker');
+  const titleEl  = document.getElementById('ed-title');
+  const subEl    = document.getElementById('ed-sub');
+  const prevBtn  = document.getElementById('ed-prev');
+  const nextBtn  = document.getElementById('ed-next');
+
+  function show(target) {
+    if (!META[target]) return;
+    navItems.forEach(n => n.classList.toggle('active', n.dataset.target === target));
+    sections.forEach(s => s.classList.toggle('active', s.dataset.section === target));
+    const m = META[target];
+    kickerEl.textContent = 'SECTION ' + m.idx + ' / 13';
+    titleEl.textContent  = m.title;
+    subEl.textContent    = m.sub;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  navItems.forEach(btn => {
+    btn.addEventListener('click', () => show(btn.dataset.target));
+  });
+
+  prevBtn.addEventListener('click', () => {
+    const cur = document.querySelector('.editor__navitem.active');
+    const i = ORDER.indexOf(cur ? cur.dataset.target : 'hld');
+    if (i > 0) show(ORDER[i - 1]);
+  });
+  nextBtn.addEventListener('click', () => {
+    const cur = document.querySelector('.editor__navitem.active');
+    const i = ORDER.indexOf(cur ? cur.dataset.target : 'hld');
+    if (i < ORDER.length - 1) show(ORDER[i + 1]);
+  });
+})();
+</script>
+</body>
+</html>
